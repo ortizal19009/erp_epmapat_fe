@@ -56,6 +56,12 @@ export class InteresesService {
     return this.normalizeInteresResponse(response);
   }
 
+  calcularInteresFactura(idfactura: number): Promise<number> {
+    return firstValueFrom(this.http.get<number>(`${baseUrl}/calcular`, {
+      params: { idfactura: String(idfactura) },
+    }));
+  }
+
   getInteresFacturaAsync(idfactura: number) {
     return this.getInteresFactura(idfactura);
   }

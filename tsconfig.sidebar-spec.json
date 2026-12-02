@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "files": [
+    "tests/sidebar.main.ts",
+    "src/polyfills.ts"
+  ],
+  "include": [
+    "src/app/main-sidebar/main-sidebar.component.spec.ts",
+    "src/app/servicios/administracion/auth-guard.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}

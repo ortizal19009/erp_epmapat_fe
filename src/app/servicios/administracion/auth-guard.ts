@@ -73,7 +73,7 @@ export class AuthGuard implements CanActivate {
   private isMutationRoute(routePath: string): boolean {
     const route = String(routePath || '').split('/:')[0].trim().toLowerCase();
     return /^(add|modi|modificar|anular|gene|forms)[-_]?/.test(route)
-      || ['modicaja', 'modiemision', 'gene-emision', 'forms-aguatramite'].includes(route);
+      || ['modicaja', 'modiemision', 'gene-emision', 'forms-aguatramite', 'editar-ruta'].includes(route);
   }
 
   private getRequiredModule(routePath: string): number | null {

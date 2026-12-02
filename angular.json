@@ -214,6 +214,16 @@
             "sinafip": {
               "tsConfig": "tsconfig.sinafip-spec.json",
               "scripts": []
+            },
+            "tickets": {
+              "tsConfig": "tsconfig.tickets-spec.json",
+              "scripts": [],
+              "main": "tests/tickets.main.ts"
+            },
+            "sidebar": {
+              "tsConfig": "tsconfig.sidebar-spec.json",
+              "main": "tests/sidebar.main.ts",
+              "scripts": []
             }
           }
         }

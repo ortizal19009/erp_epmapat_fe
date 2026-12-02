@@ -189,6 +189,7 @@ export class AddConvenioComponent implements OnInit {
         this.facService.getFacSincobroBycuenta(_datos.idabonado).subscribe({
           next: async (datos) => {
             this._sincobro = this.filtrarFacturasParaNuevoConvenio(datos);
+            this.rubrosCompletos = false;
             this.formConvenio.controls['cedula'].setValue(
               this.abonado.idcliente_clientes.cedula
             );
@@ -198,7 +199,17 @@ export class AddConvenioComponent implements OnInit {
             this.formConvenio.controls['correosNotificacion'].setValue(
               String(this.abonado.idcliente_clientes?.email ?? '')
             );
-            await this.sumTotaltarifa();
+            try {
+              await this.sumTotaltarifa();
+            } catch {
+              this._sincobro = [];
+              this.total = 0;
+              this.totInteres = 0;
+              this.swbuscando = false;
+              this.txtbuscar = 'Abonado';
+              Swal.fire('Error', 'No se pudo calcular el interés de las planillas. Vuelva a buscar el abonado.', 'error');
+              return;
+            }
             this.pagomensual = 0;
             this.formConvenio.controls['cuotas'].setValue('');
             this.nropagos = 0;
@@ -346,7 +357,7 @@ export class AddConvenioComponent implements OnInit {
   }
 
   cInteres(factura: any) {
-    return this.interService.getInteresFactura(factura.idfactura);
+    return this.interService.calcularInteresFactura(factura.idfactura);
   }
 
   sumaRubros(i: number) {

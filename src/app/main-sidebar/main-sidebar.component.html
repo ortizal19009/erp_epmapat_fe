@@ -1,6 +1,6 @@
 ﻿<!-- Main Sidebar Container -->
-<aside class="main-sidebar sidebar-dark elevation-4"
-  [class.fondo1-background]="fondo1 == 1" [class.sidebar-dark-primary]="fondo1 != 1">
+<aside class="main-sidebar sidebar-dark-primary elevation-4"
+  [class.fondo1-background]="fondo1 == 1">
   <!-- Brand Logo -->
   <div class="brand-link sidebar-brand" [class.fondo1-background]="fondo1 == 1">
     <div class="sidebar-brand__identity">
@@ -32,10 +32,10 @@
     <!-- <div class="form-inline" *ngIf="authService.modulo > 0">
          <div class="input-group" data-widget="sidebar-search">
             <input class="form-control form-control-sidebar" [class.fondo1-input]="fondo1 == 1" type="search"
-               placeholder="Buscar" aria-label="Search">
+               placeholder="Buscar" aria-label="Buscar opciones del sistema">
             <div class="input-group-append" [class.fondo1-input]="fondo1 == 1">
                <button class="btn btn-sidebar" [class.fondo1-input]="fondo1 == 1">
-                  <i class="fas fa-search fa-fw" [class.fondo1-i]="fondo1 == 1"></i>
+                  <i class="fas fa-search fa-fw"></i>
                </button>
             </div>
          </div>
@@ -44,10 +44,10 @@
     <div class="form-inline">
       <div class="input-group" data-widget="sidebar-search">
         <input class="form-control form-control-sidebar" [class.fondo1-input]="fondo1 == 1" type="search"
-          placeholder="Buscar" aria-label="Search">
+          placeholder="Buscar" aria-label="Buscar opciones del sistema">
         <div class="input-group-append" [class.fondo1-input]="fondo1 == 1">
           <button class="btn btn-sidebar" [class.fondo1-input]="fondo1 == 1">
-            <i class="fas fa-search fa-fw" [class.fondo1-i]="fondo1 == 1"></i>
+            <i class="fas fa-search fa-fw"></i>
           </button>
         </div>
       </div>
@@ -57,36 +57,36 @@
     <nav class="mt-2">
       <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
-        <li *ngIf="authService.modulo == 1" class="nav-item">
-          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['clientes', 'abonados', 'emisiones', 'suspensiones', 'habilitaciones', 'rutas', 'pliego', 'pliego24', 'trazabilidad'], 1)">
+        <li *ngIf="authService.modulo == 1" class="nav-item" routerLinkActive="menu-open">
+          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['clientes', 'abonados', 'emisiones', 'suspensiones', 'habilitaciones', 'mora-abonados', 'rutas', 'pliego', 'pliego24', 'trazabilidad'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['clientes', 'abonados', 'emisiones', 'suspensiones', 'habilitaciones', 'mora-abonados', 'rutas', 'pliego', 'pliego24', 'trazabilidad'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['clientes', 'abonados', 'emisiones', 'suspensiones', 'habilitaciones', 'mora-abonados', 'rutas', 'pliego', 'pliego24', 'trazabilidad'], 1)) ? -1 : null">
             <i class="bi-droplet-half nav-icon" style="font-size: 15px;"></i>
             <p> Consumo Agua
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">8</span>
+              <span class="badge badge-warning right">10</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <!-- 0: Comercializacion   52: Clientes -->
-              <a routerLink="/clientes" class="nav-link" [class.disabled]="!canWindowPermission('clientes', 1)">
+              <a routerLink="/clientes" class="nav-link" [class.disabled]="(!canWindowPermission('clientes', 1)) || !canRoute('clientes')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('clientes', 1)) || !canRoute('clientes')" [attr.tabindex]="((!canWindowPermission('clientes', 1)) || !canRoute('clientes')) ? -1 : null">
                 &nbsp;<i class="bi-person-circle nav-icon"></i>
                 <p class="text-warning">&nbsp;&nbsp; Clientes</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/abonados" class="nav-link" [class.disabled]="!canWindowPermission('abonados', 1)">
+              <a routerLink="/abonados" class="nav-link" [class.disabled]="(!canWindowPermission('abonados', 1)) || !canRoute('abonados')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('abonados', 1)) || !canRoute('abonados')" [attr.tabindex]="((!canWindowPermission('abonados', 1)) || !canRoute('abonados')) ? -1 : null">
                 <i class="fa fa-building nav-icon"></i>
                 <p class="text-warning"> Abonados</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/emisiones" class="nav-link" [class.disabled]="!canWindowPermission('emisiones', 1)">
+              <a routerLink="/emisiones" class="nav-link" [class.disabled]="(!canWindowPermission('emisiones', 1)) || !canRoute('emisiones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('emisiones', 1)) || !canRoute('emisiones')" [attr.tabindex]="((!canWindowPermission('emisiones', 1)) || !canRoute('emisiones')) ? -1 : null">
                 <i class="bi bi-moisture nav-icon"></i>
                 <p class="text-warning">&nbsp;&nbsp; Emisiones</p>
               </a>
             </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['suspensiones', 'habilitaciones', 'mora-abonados'], 1)">
+            <li class="nav-item" routerLinkActive="menu-open">
+              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['suspensiones', 'habilitaciones', 'mora-abonados'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['suspensiones', 'habilitaciones', 'mora-abonados'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['suspensiones', 'habilitaciones', 'mora-abonados'], 1)) ? -1 : null">
                 <i class="fa fa-calculator nav-icon"></i>
                 <p class="text-warning font-weight-bold"> Medidores
                   <i class="right fas fa-angle-right"></i>
@@ -94,21 +94,21 @@
               </a>
               <ul class="nav nav-treeview">
                 <li class="nav-item">
-                  <a routerLink="/suspensiones" class="nav-link" [class.disabled]="!canWindowPermission('suspensiones', 1)">
+                  <a routerLink="/suspensiones" class="nav-link" [class.disabled]="(!canWindowPermission('suspensiones', 1)) || !canRoute('suspensiones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('suspensiones', 1)) || !canRoute('suspensiones')" [attr.tabindex]="((!canWindowPermission('suspensiones', 1)) || !canRoute('suspensiones')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="fa fa-gavel nav-icon"></i>
                     <p class="text-warning"> Suspensiones</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/habilitaciones" class="nav-link" [class.disabled]="!canWindowPermission('habilitaciones', 1)">
+                  <a routerLink="/habilitaciones" class="nav-link" [class.disabled]="(!canWindowPermission('habilitaciones', 1)) || !canRoute('habilitaciones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('habilitaciones', 1)) || !canRoute('habilitaciones')" [attr.tabindex]="((!canWindowPermission('habilitaciones', 1)) || !canRoute('habilitaciones')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="fa fa-gift nav-icon"></i>
                     <p class="text-warning"> Habilitaciones</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/mora-abonados" routerLinkActive="active" class="nav-link" [class.disabled]="!canWindowPermission('mora-abonados', 1)">
+                  <a routerLink="/mora-abonados" routerLinkActive="active" class="nav-link" [class.disabled]="(!canWindowPermission('mora-abonados', 1)) || !canRoute('mora-abonados')" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('mora-abonados', 1)) || !canRoute('mora-abonados')" [attr.tabindex]="((!canWindowPermission('mora-abonados', 1)) || !canRoute('mora-abonados')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-cash-stack nav-icon"></i>
                     <p class="text-warning"> Mora Medidores</p>
@@ -119,25 +119,25 @@
             </li>
 
             <li class="nav-item">
-              <a routerLink="/rutas" class="nav-link" [class.disabled]="!canWindowPermission('rutas', 1)">
+              <a routerLink="/rutas" class="nav-link" [class.disabled]="(!canWindowPermission('rutas', 1)) || !canRoute('rutas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('rutas', 1)) || !canRoute('rutas')" [attr.tabindex]="((!canWindowPermission('rutas', 1)) || !canRoute('rutas')) ? -1 : null">
                 <i class="fa fa-bus nav-icon"></i>
                 <p class="text-warning"> Rutas</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/pliego" class="nav-link" [class.disabled]="!canWindowPermission('pliego', 1)">
+              <a routerLink="/pliego" class="nav-link" [class.disabled]="(!canWindowPermission('pliego', 1)) || !canRoute('pliego')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('pliego', 1)) || !canRoute('pliego')" [attr.tabindex]="((!canWindowPermission('pliego', 1)) || !canRoute('pliego')) ? -1 : null">
                 <i class="bi-asterisk nav-icon"></i>
                 <p class="text-warning"> Pliego tarifario</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/pliego24" class="nav-link" [class.disabled]="!canWindowPermission('pliego24', 1)">
+              <a routerLink="/pliego24" class="nav-link" [class.disabled]="(!canWindowPermission('pliego24', 1)) || !canRoute('pliego24')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('pliego24', 1)) || !canRoute('pliego24')" [attr.tabindex]="((!canWindowPermission('pliego24', 1)) || !canRoute('pliego24')) ? -1 : null">
                 <i class="fa fa-history nav-icon"></i>
                 <p class="text-warning"> Nuevo Pliego</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/trazabilidad" class="nav-link" [class.disabled]="!canWindowPermission('trazabilidad', 1)">
+              <a routerLink="/trazabilidad" class="nav-link" [class.disabled]="(!canWindowPermission('trazabilidad', 1)) || !canRoute('trazabilidad')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('trazabilidad', 1)) || !canRoute('trazabilidad')" [attr.tabindex]="((!canWindowPermission('trazabilidad', 1)) || !canRoute('trazabilidad')) ? -1 : null">
                 <i class="fa fa-map-marker-alt nav-icon"></i>
                 <p class="text-warning"> Trazabilidad GPS</p>
               </a>
@@ -145,23 +145,23 @@
           </ul>
         </li>
 
-        <li *ngIf="authService.modulo == 1" class="nav-item">
-          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['facturacion', 'fecfactura', 'generadorxml', 'facturas', 'catalogoitems', 'usoitems', 'rubros'], 1)">
+        <li *ngIf="authService.modulo == 1" class="nav-item" routerLinkActive="menu-open">
+          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['facturacion', 'fecfactura', 'generadorxml', 'facturas', 'catalogoitems', 'usoitems', 'rubros'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['facturacion', 'fecfactura', 'generadorxml', 'facturas', 'catalogoitems', 'usoitems', 'rubros'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['facturacion', 'fecfactura', 'generadorxml', 'facturas', 'catalogoitems', 'usoitems', 'rubros'], 1)) ? -1 : null">
             <i class="bi-bookmarks-fill nav-icon" style="font-size: 15px;"></i>
             <p> Facturación
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">2</span>
+              <span class="badge badge-warning right">7</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/facturacion" class="nav-link" [class.disabled]="!canWindowPermission('facturacion', 1)">
+              <a routerLink="/facturacion" class="nav-link" [class.disabled]="(!canWindowPermission('facturacion', 1)) || !canRoute('facturacion')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('facturacion', 1)) || !canRoute('facturacion')" [attr.tabindex]="((!canWindowPermission('facturacion', 1)) || !canRoute('facturacion')) ? -1 : null">
                 <i class="fa fa-bookmark nav-icon"></i>
                 <p class="text-warning"> Facturación</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['fecfactura', 'generadorxml'], 1)">
+              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['fecfactura', 'generadorxml'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['fecfactura', 'generadorxml'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['fecfactura', 'generadorxml'], 1)) ? -1 : null">
                 <i class="fa fa-laptop nav-icon"></i>
                 <!-- <i class="fa fa-shopping-basket nav-icon"></i> -->
                 <p class="text-warning font-weight-bold"> Fac. Electrónica
@@ -178,7 +178,7 @@
                      </a> -->
               <ul class="nav nav-treeview">
                 <li class="nav-item">
-                  <a routerLink="/fecfactura" class="nav-link py-0" [class.disabled]="!canWindowPermission('fecfactura', 1)">
+                  <a routerLink="/fecfactura" class="nav-link py-0" [class.disabled]="(!canWindowPermission('fecfactura', 1)) || !canRoute('fecfactura')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('fecfactura', 1)) || !canRoute('fecfactura')" [attr.tabindex]="((!canWindowPermission('fecfactura', 1)) || !canRoute('fecfactura')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-arrow-up-left-square-fill nav-icon"></i>
                     <p class="small text-warning">&nbsp; Exportar</p>
@@ -186,7 +186,7 @@
                 </li>
                 <li class="nav-item">
                   <a routerLink="/generadorxml" class="nav-link py-0"
-                    [class.disabled]="!canWindowPermission('generadorxml', 1)">
+                    [class.disabled]="(!canWindowPermission('generadorxml', 1)) || !canRoute('generadorxml')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('generadorxml', 1)) || !canRoute('generadorxml')" [attr.tabindex]="((!canWindowPermission('generadorxml', 1)) || !canRoute('generadorxml')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-earmark-binary nav-icon"></i>
                     <p class="small text-warning">&nbsp; Generar</p>
@@ -196,14 +196,14 @@
               </ul>
             </li>
             <li class="nav-item">
-              <a routerLink="/facturas" class="nav-link" [class.disabled]="!canWindowPermission('facturas', 1)">
+              <a routerLink="/facturas" class="nav-link" [class.disabled]="(!canWindowPermission('facturas', 1)) || !canRoute('facturas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('facturas', 1)) || !canRoute('facturas')" [attr.tabindex]="((!canWindowPermission('facturas', 1)) || !canRoute('facturas')) ? -1 : null">
                 <i class="fa fa-calendar nav-icon"></i>
                 <p class="text-warning"> Planillas</p>
               </a>
             </li>
 
-            <li class="nav-item">
-              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['catalogoitems', 'usoitems', 'rubros'], 1)">
+            <li class="nav-item" routerLinkActive="menu-open">
+              <a href="#" class="nav-link" [class.disabled]="!canAnyWindowPermission(['catalogoitems', 'usoitems', 'rubros'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['catalogoitems', 'usoitems', 'rubros'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['catalogoitems', 'usoitems', 'rubros'], 1)) ? -1 : null">
                 <i class="fa fa-shopping-basket nav-icon"></i>
                 <p class="text-warning font-weight-bold"> Catálogo
                   <i class="right fas fa-angle-right"></i>
@@ -212,21 +212,21 @@
               <ul class="nav nav-treeview">
                 <li class="nav-item">
                   <a routerLink="/catalogoitems" class="nav-link py-0"
-                    [class.disabled]="!canWindowPermission('catalogoitems', 1)">
+                    [class.disabled]="(!canWindowPermission('catalogoitems', 1)) || !canRoute('catalogoitems')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('catalogoitems', 1)) || !canRoute('catalogoitems')" [attr.tabindex]="((!canWindowPermission('catalogoitems', 1)) || !canRoute('catalogoitems')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-ruled nav-icon"></i>
                     <p class="small text-warning">&nbsp; Productos</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/usoitems" class="nav-link py-0" [class.disabled]="!canWindowPermission('usoitems', 1)">
+                  <a routerLink="/usoitems" class="nav-link py-0" [class.disabled]="(!canWindowPermission('usoitems', 1)) || !canRoute('usoitems')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('usoitems', 1)) || !canRoute('usoitems')" [attr.tabindex]="((!canWindowPermission('usoitems', 1)) || !canRoute('usoitems')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-diagram-3 nav-icon"></i>
                     <p class="small text-warning">&nbsp; Usos de los productos</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/rubros" class="nav-link pt-0" [class.disabled]="!canWindowPermission('rubros', 1)">
+                  <a routerLink="/rubros" class="nav-link pt-0" [class.disabled]="(!canWindowPermission('rubros', 1)) || !canRoute('rubros')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('rubros', 1)) || !canRoute('rubros')" [attr.tabindex]="((!canWindowPermission('rubros', 1)) || !canRoute('rubros')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-bullseye nav-icon"></i>
                     <p class="small text-warning">&nbsp; Rubros (planillas)</p>
@@ -236,53 +236,59 @@
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 1" class="nav-item">
-          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['aguatramite', 'ctramites', 'reclamos', 'ccertificaciones'], 1)">
-            <i class="bi-badge-tm-fill nav-icon" style="font-size: 15px; "></i>
+        <li *ngIf="authService.modulo == 1" class="nav-item" routerLinkActive="menu-open">
+          <a href="#" class="nav-link bg-info" [class.disabled]="!puedeUsarTickets && !canAnyWindowPermission(['aguatramite', 'ctramites', 'reclamos', 'ccertificaciones'], 1)" [attr.aria-disabled]="!puedeUsarTickets && !canAnyWindowPermission(['aguatramite', 'ctramites', 'reclamos', 'ccertificaciones'], 1)" [attr.tabindex]="(!puedeUsarTickets && !canAnyWindowPermission(['aguatramite', 'ctramites', 'reclamos', 'ccertificaciones'], 1)) ? -1 : null">
+            <i class="bi-badge-tm-fill nav-icon" style="font-size: 15px;"></i>
             <p> Trámites
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">5</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/aguatramite" class="nav-link" [class.disabled]="!canWindowPermission('aguatramite', 1)">
+              <a routerLink="/aguatramite" class="nav-link" [class.disabled]="(!canWindowPermission('aguatramite', 1)) || !canRoute('aguatramite')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('aguatramite', 1)) || !canRoute('aguatramite')" [attr.tabindex]="((!canWindowPermission('aguatramite', 1)) || !canRoute('aguatramite')) ? -1 : null">
                 <i class="fa fa-bath nav-icon"></i>
                 <p class="text-warning"> Trámites de agua</p>
               </a>
             </li>
 
             <li class="nav-item">
-              <a routerLink="/ctramites" class="nav-link" [class.disabled]="!canWindowPermission('ctramites', 1)">
+              <a routerLink="/ctramites" class="nav-link" [class.disabled]="(!canWindowPermission('ctramites', 1)) || !canRoute('ctramites')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('ctramites', 1)) || !canRoute('ctramites')" [attr.tabindex]="((!canWindowPermission('ctramites', 1)) || !canRoute('ctramites')) ? -1 : null">
                 <i class="fa fa-inbox nav-icon"></i>
                 <p class="text-warning"> Trámites externos</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/reclamos" class="nav-link" [class.disabled]="!canWindowPermission('reclamos', 1)">
+              <a routerLink="/atencion/tickets" class="nav-link tickets-menu-link" routerLinkActive="active" #ticketsRoute="routerLinkActive" [class.disabled]="!puedeUsarTickets" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!puedeUsarTickets" [attr.tabindex]="(!puedeUsarTickets) ? -1 : null">
+                <i class="fas fa-ticket-alt nav-icon" aria-hidden="true"></i>
+                <p [class.text-warning]="!ticketsRoute.isActive"> Tickets y atención</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a routerLink="/reclamos" class="nav-link" [class.disabled]="(!canWindowPermission('reclamos', 1)) || !canRoute('reclamos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('reclamos', 1)) || !canRoute('reclamos')" [attr.tabindex]="((!canWindowPermission('reclamos', 1)) || !canRoute('reclamos')) ? -1 : null">
                 <i class="fa fa-bug nav-icon"></i>
                 <p class="text-warning"> Reclamos</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/ccertificaciones" class="nav-link" [class.disabled]="!canWindowPermission('ccertificaciones', 1)">
+              <a routerLink="/ccertificaciones" class="nav-link" [class.disabled]="(!canWindowPermission('ccertificaciones', 1)) || !canRoute('ccertificaciones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('ccertificaciones', 1)) || !canRoute('ccertificaciones')" [attr.tabindex]="((!canWindowPermission('ccertificaciones', 1)) || !canRoute('ccertificaciones')) ? -1 : null">
                 <i class="fa fa-certificate nav-icon"></i>
                 <p class="text-warning"> Certificaciones</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 1" class="nav-item">
-          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['recaudaciones', 'transferencias', 'anulaciones-bajas', 'convenios', 'ntacredito', 'cajas'], 1)">
+        <li *ngIf="authService.modulo == 1" class="nav-item" routerLinkActive="menu-open">
+          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['recaudaciones', 'transferencias', 'anulaciones-bajas', 'convenios', 'ntacredito', 'cajas'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['recaudaciones', 'transferencias', 'anulaciones-bajas', 'convenios', 'ntacredito', 'cajas'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['recaudaciones', 'transferencias', 'anulaciones-bajas', 'convenios', 'ntacredito', 'cajas'], 1)) ? -1 : null">
             <i class="bi-archive-fill nav-icon" style="font-size: 15px;"></i>
             <p> Recaudación
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">6</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="recaudaciones" class="nav-link" [class.disabled]="!canWindowPermission('recaudaciones', 1)">
+              <a routerLink="recaudaciones" class="nav-link" [class.disabled]="(!canWindowPermission('recaudaciones', 1)) || !canRoute('recaudaciones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('recaudaciones', 1)) || !canRoute('recaudaciones')" [attr.tabindex]="((!canWindowPermission('recaudaciones', 1)) || !canRoute('recaudaciones')) ? -1 : null">
                 &nbsp;<i class="bi bi-cash-coin nav-icon"></i>
                 <p class="text-warning"> &nbsp;Cobros</p>
               </a>
@@ -290,7 +296,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="transferencias" class="nav-link" [class.disabled]="!canWindowPermission('transferencias', 1)">
+              <a routerLink="transferencias" class="nav-link" [class.disabled]="(!canWindowPermission('transferencias', 1)) || !canRoute('transferencias')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('transferencias', 1)) || !canRoute('transferencias')" [attr.tabindex]="((!canWindowPermission('transferencias', 1)) || !canRoute('transferencias')) ? -1 : null">
                 <i class="bi-folder-symlink nav-icon"></i>
                 <p class="text-warning"> &nbsp;Transferencias</p>
               </a>
@@ -298,7 +304,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="anulaciones-bajas" class="nav-link" [class.disabled]="!canWindowPermission('anulaciones-bajas', 1)">
+              <a routerLink="anulaciones-bajas" class="nav-link" [class.disabled]="(!canWindowPermission('anulaciones-bajas', 1)) || !canRoute('anulaciones-bajas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('anulaciones-bajas', 1)) || !canRoute('anulaciones-bajas')" [attr.tabindex]="((!canWindowPermission('anulaciones-bajas', 1)) || !canRoute('anulaciones-bajas')) ? -1 : null">
                 <i class="bi-trash nav-icon"></i>
                 <p class="text-warning"> &nbsp;Anulaciones y bajas</p>
               </a>
@@ -306,7 +312,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="convenios" class="nav-link" [class.disabled]="!canWindowPermission('convenios', 1)">
+              <a routerLink="convenios" class="nav-link" [class.disabled]="(!canWindowPermission('convenios', 1)) || !canRoute('convenios')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('convenios', 1)) || !canRoute('convenios')" [attr.tabindex]="((!canWindowPermission('convenios', 1)) || !canRoute('convenios')) ? -1 : null">
                 <i class="fa fa-american-sign-language-interpreting nav-icon" aria-hidden="true"></i>
                 <p class="text-warning"> Convenios de Pago</p>
               </a>
@@ -314,7 +320,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="ntacredito" class="nav-link" [class.disabled]="!canWindowPermission('ntacredito', 1)">
+              <a routerLink="ntacredito" class="nav-link" [class.disabled]="(!canWindowPermission('ntacredito', 1)) || !canRoute('ntacredito')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('ntacredito', 1)) || !canRoute('ntacredito')" [attr.tabindex]="((!canWindowPermission('ntacredito', 1)) || !canRoute('ntacredito')) ? -1 : null">
                 <i class="fa fa-sticky-note" aria-hidden="true"></i>
                 <p class="text-warning">&nbsp;Notas de crédito</p>
               </a>
@@ -322,7 +328,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="cajas" class="nav-link" [class.disabled]="!canWindowPermission('cajas', 1)">
+              <a routerLink="cajas" class="nav-link" [class.disabled]="(!canWindowPermission('cajas', 1)) || !canRoute('cajas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('cajas', 1)) || !canRoute('cajas')" [attr.tabindex]="((!canWindowPermission('cajas', 1)) || !canRoute('cajas')) ? -1 : null">
                 <i class="fa fa-th nav-icon" aria-hidden="true"></i>
                 <p class="text-warning"> Cajas</p>
               </a>
@@ -330,71 +336,71 @@
           </ul>
         </li>
 
-        <li *ngIf="authService.modulo == 1" class="nav-item">
-          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['categorias', 'ptoemision', 'estadom', 'intereses', 'nacionalidades', 'novedades', 'tpidentificas', 'tipopago', 'tpreclamos', 'ubicacionm'], 1)">
+        <li *ngIf="authService.modulo == 1" class="nav-item" routerLinkActive="menu-open">
+          <a href="#" class="nav-link bg-info" [class.disabled]="!canAnyWindowPermission(['categorias', 'ptoemision', 'estadom', 'intereses', 'nacionalidades', 'novedades', 'tpidentificas', 'tipopago', 'tpreclamos', 'ubicacionm'], 1)" [attr.aria-disabled]="!canAnyWindowPermission(['categorias', 'ptoemision', 'estadom', 'intereses', 'nacionalidades', 'novedades', 'tpidentificas', 'tipopago', 'tpreclamos', 'ubicacionm'], 1)" [attr.tabindex]="(!canAnyWindowPermission(['categorias', 'ptoemision', 'estadom', 'intereses', 'nacionalidades', 'novedades', 'tpidentificas', 'tipopago', 'tpreclamos', 'ubicacionm'], 1)) ? -1 : null">
             <i class="bi-wallet-fill nav-icon" style="font-size: 15px;"></i>
             <p> Catálogos
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">10</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/categorias" class="nav-link" [class.disabled]="!canWindowPermission('categorias', 1)">
+              <a routerLink="/categorias" class="nav-link" [class.disabled]="(!canWindowPermission('categorias', 1)) || !canRoute('categorias')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('categorias', 1)) || !canRoute('categorias')" [attr.tabindex]="((!canWindowPermission('categorias', 1)) || !canRoute('categorias')) ? -1 : null">
                 <i class="fa fa-compass nav-icon"></i>
                 <p class="text-warning"> Categorías</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/ptoemision" class="nav-link" [class.disabled]="!canWindowPermission('ptoemision', 1)">
+              <a routerLink="/ptoemision" class="nav-link" [class.disabled]="(!canWindowPermission('ptoemision', 1)) || !canRoute('ptoemision')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('ptoemision', 1)) || !canRoute('ptoemision')" [attr.tabindex]="((!canWindowPermission('ptoemision', 1)) || !canRoute('ptoemision')) ? -1 : null">
                 <i class="fa fa-folder nav-icon"></i>
                 <p class="text-warning"> Establecimientos</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/estadom" class="nav-link" [class.disabled]="!canWindowPermission('estadom', 1)">
+              <a routerLink="/estadom" class="nav-link" [class.disabled]="(!canWindowPermission('estadom', 1)) || !canRoute('estadom')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('estadom', 1)) || !canRoute('estadom')" [attr.tabindex]="((!canWindowPermission('estadom', 1)) || !canRoute('estadom')) ? -1 : null">
                 <i class="fa fa-eye nav-icon"></i>
                 <p class="text-warning"> Estado de los medidores</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/intereses" class="nav-link" [class.disabled]="!canWindowPermission('intereses', 1)">
+              <a routerLink="/intereses" class="nav-link" [class.disabled]="(!canWindowPermission('intereses', 1)) || !canRoute('intereses')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('intereses', 1)) || !canRoute('intereses')" [attr.tabindex]="((!canWindowPermission('intereses', 1)) || !canRoute('intereses')) ? -1 : null">
                 <i class="fa fa-info nav-icon"></i>
                 <p class="text-warning">Intereses</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/nacionalidades" class="nav-link" [class.disabled]="!canWindowPermission('nacionalidades', 1)">
+              <a routerLink="/nacionalidades" class="nav-link" [class.disabled]="(!canWindowPermission('nacionalidades', 1)) || !canRoute('nacionalidades')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('nacionalidades', 1)) || !canRoute('nacionalidades')" [attr.tabindex]="((!canWindowPermission('nacionalidades', 1)) || !canRoute('nacionalidades')) ? -1 : null">
                 <i class="fa fa-globe nav-icon"></i>
                 <p class="text-warning">Nacionalidades</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/novedades" class="nav-link" [class.disabled]="!canWindowPermission('novedades', 1)">
+              <a routerLink="/novedades" class="nav-link" [class.disabled]="(!canWindowPermission('novedades', 1)) || !canRoute('novedades')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('novedades', 1)) || !canRoute('novedades')" [attr.tabindex]="((!canWindowPermission('novedades', 1)) || !canRoute('novedades')) ? -1 : null">
                 <i class="fa fa-bell nav-icon"></i>
                 <p class="text-warning">Novedades</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/tpidentificas" class="nav-link" [class.disabled]="!canWindowPermission('tpidentificas', 1)">
+              <a routerLink="/tpidentificas" class="nav-link" [class.disabled]="(!canWindowPermission('tpidentificas', 1)) || !canRoute('tpidentificas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('tpidentificas', 1)) || !canRoute('tpidentificas')" [attr.tabindex]="((!canWindowPermission('tpidentificas', 1)) || !canRoute('tpidentificas')) ? -1 : null">
                 <i class="fa  fa-id-card nav-icon"></i>
                 <p class="text-warning">Tipos de identificación</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/tipopago" class="nav-link" [class.disabled]="!canWindowPermission('tipopago', 1)">
+              <a routerLink="/tipopago" class="nav-link" [class.disabled]="(!canWindowPermission('tipopago', 1)) || !canRoute('tipopago')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('tipopago', 1)) || !canRoute('tipopago')" [attr.tabindex]="((!canWindowPermission('tipopago', 1)) || !canRoute('tipopago')) ? -1 : null">
                 <i class="fa fa-credit-card nav-icon"></i>
                 <p class="text-warning">Tipos de pago</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/tpreclamos" class="nav-link" [class.disabled]="!canWindowPermission('tpreclamos', 1)">
+              <a routerLink="/tpreclamos" class="nav-link" [class.disabled]="(!canWindowPermission('tpreclamos', 1)) || !canRoute('tpreclamos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('tpreclamos', 1)) || !canRoute('tpreclamos')" [attr.tabindex]="((!canWindowPermission('tpreclamos', 1)) || !canRoute('tpreclamos')) ? -1 : null">
                 <i class="fa fa-lemon nav-icon"></i>
                 <p class="text-warning">Tipos de reclamo</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/ubicacionm" class="nav-link" [class.disabled]="!canWindowPermission('ubicacionm', 1)">
+              <a routerLink="/ubicacionm" class="nav-link" [class.disabled]="(!canWindowPermission('ubicacionm', 1)) || !canRoute('ubicacionm')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('ubicacionm', 1)) || !canRoute('ubicacionm')" [attr.tabindex]="((!canWindowPermission('ubicacionm', 1)) || !canRoute('ubicacionm')) ? -1 : null">
                 <i class="fa fa-qrcode nav-icon"></i>
                 <p class="text-warning">Ubicación medidores</p>
               </a>
@@ -403,7 +409,7 @@
         </li>
 
         <!-- =============== FINANCIERO ==================== -->
-        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['cuentas', 'asientos', 'bancos', 'sinafip', 'niifcuentas', 'estsituacion', 'estresultados'], 1)" class="nav-item">
+        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['cuentas', 'asientos', 'bancos', 'sinafip', 'niifcuentas', 'estsituacion', 'estresultados'], 1)" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-app-indicator nav-icon text-warning"></i>
             <p> Contabilidad
@@ -413,31 +419,31 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canWindowPermission('cuentas', 1)">
-              <a routerLink="/cuentas" class="nav-link">
+              <a routerLink="/cuentas" class="nav-link" [class.disabled]="!canRoute('cuentas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('cuentas')" [attr.tabindex]="(!canRoute('cuentas')) ? -1 : null">
                 <i class="bi bi-book-half nav-icon text-info"></i>
                 <p>&nbsp; Cuentas</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('asientos', 1)">
-              <a routerLink="/asientos" class="nav-link">
+              <a routerLink="/asientos" class="nav-link" [class.disabled]="!canRoute('asientos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('asientos')" [attr.tabindex]="(!canRoute('asientos')) ? -1 : null">
                 <i class="bi-calendar3-range-fill nav-icon text-info"></i>
                 <p> &nbsp;Diario general</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('bancos', 1)">
-              <a routerLink="/bancos" class="nav-link">
+              <a routerLink="/bancos" class="nav-link" [class.disabled]="!canRoute('bancos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('bancos')" [attr.tabindex]="(!canRoute('bancos')) ? -1 : null">
                 <i class="bi-bank2 nav-icon text-info"></i>
                 <p> Control de bancos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('sinafip', 1)">
-              <a routerLink="/sinafip" class="nav-link">
+              <a routerLink="/sinafip" class="nav-link" [class.disabled]="!canRoute('sinafip')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('sinafip')" [attr.tabindex]="(!canRoute('sinafip')) ? -1 : null">
                 <i class="bi-hurricane nav-icon text-info"></i>
                 <p> SINAFIP</p>
               </a>
             </li>
 
-            <li class="nav-item" *ngIf="canAnyWindowPermission(['niifcuentas', 'estsituacion', 'estresultados'], 1)">
+            <li class="nav-item" *ngIf="canAnyWindowPermission(['niifcuentas', 'estsituacion', 'estresultados'], 1)" routerLinkActive="menu-open">
               <a href="#" class="nav-link">
                 <i class="bi-back nav-icon text-info"></i>
                 <p class="font-weight-bold"> Homologación NIIFs
@@ -446,21 +452,21 @@
               </a>
               <ul class="nav nav-treeview">
                 <li class="nav-item" *ngIf="canWindowPermission('niifcuentas', 1)">
-                  <a routerLink="/niifcuentas" class="nav-link py-0">
+                  <a routerLink="/niifcuentas" class="nav-link py-0" [class.disabled]="!canRoute('niifcuentas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('niifcuentas')" [attr.tabindex]="(!canRoute('niifcuentas')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-book-half nav-icon text-info"></i>
                     <p class="small">&nbsp; Plan de cuentas NIIF</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canWindowPermission('estsituacion', 1)">
-                  <a routerLink="/estsituacion" class="nav-link py-0">
+                  <a routerLink="/estsituacion" class="nav-link py-0" [class.disabled]="!canRoute('estsituacion')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('estsituacion')" [attr.tabindex]="(!canRoute('estsituacion')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-ruled-fill nav-icon text-info"></i>
                     <p class="small">&nbsp; Balance general</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canWindowPermission('estresultados', 1)">
-                  <a routerLink="/estresultados" class="nav-link pt-0">
+                  <a routerLink="/estresultados" class="nav-link pt-0" [class.disabled]="!canRoute('estresultados')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('estresultados')" [attr.tabindex]="(!canRoute('estresultados')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-diff-fill nav-icon text-info"></i>
                     <p class="small">&nbsp; Estado de resultados</p>
@@ -470,42 +476,42 @@
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['beneficiarios', 'egresos', 'regrecauda', 'retenciones'], 1)" class="nav-item">
+        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['beneficiarios', 'egresos', 'regrecauda', 'retenciones'], 1)" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-piggy-bank nav-icon text-warning"></i>
             <p> Tesorería
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">2</span>
+              <span class="badge badge-warning right">4</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canWindowPermission('beneficiarios', 1)">
-              <a routerLink="/beneficiarios" class="nav-link">
+              <a routerLink="/beneficiarios" class="nav-link" [class.disabled]="!canRoute('beneficiarios')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('beneficiarios')" [attr.tabindex]="(!canRoute('beneficiarios')) ? -1 : null">
                 <i class="bi-people nav-icon text-info"></i>
                 <p> Beneficiarios</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('egresos', 1)">
-              <a routerLink="/egresos" class="nav-link">
+              <a routerLink="/egresos" class="nav-link" [class.disabled]="!canRoute('egresos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('egresos')" [attr.tabindex]="(!canRoute('egresos')) ? -1 : null">
                 <i class="bi-arrow-up-left-circle-fill nav-icon text-info"></i>
                 <p> Egresos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('regrecauda', 1)">
-              <a routerLink="/regrecauda" class="nav-link">
+              <a routerLink="/regrecauda" class="nav-link" [class.disabled]="!canRoute('regrecauda')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('regrecauda')" [attr.tabindex]="(!canRoute('regrecauda')) ? -1 : null">
                 <i class="bi-arrow-down-right-circle-fill nav-icon text-info"></i>
                 <p> Recaudación</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('retenciones', 1)">
-              <a routerLink="/retenciones" class="nav-link">
+              <a routerLink="/retenciones" class="nav-link" [class.disabled]="!canRoute('retenciones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('retenciones')" [attr.tabindex]="(!canRoute('retenciones')) ? -1 : null">
                 <i class="bi-scissors nav-icon text-info"></i>
                 <p> Retenciones</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['preingresos', 'pregastos', 'certipresu', 'reintegradas', 'tramipresu', 'reformas', 'clasificador'], 1)" class="nav-item">
+        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['preingresos', 'pregastos', 'certipresu', 'reintegradas', 'tramipresu', 'reformas', 'clasificador'], 1)" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-table nav-icon text-warning"></i>
             <p> Presupuesto
@@ -515,13 +521,13 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canWindowPermission('preingresos', 1)">
-              <a routerLink="/preingresos" class="nav-link">
+              <a routerLink="/preingresos" class="nav-link" [class.disabled]="!canRoute('preingresos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('preingresos')" [attr.tabindex]="(!canRoute('preingresos')) ? -1 : null">
                 <i class="bi-cone-striped nav-icon text-info"></i>
                 <p> Presupuesto de ingresos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('pregastos', 1)">
-              <a routerLink="/pregastos" class="nav-link">
+              <a routerLink="/pregastos" class="nav-link" [class.disabled]="!canRoute('pregastos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('pregastos')" [attr.tabindex]="(!canRoute('pregastos')) ? -1 : null">
                 <i class="bi-file-earmark-ppt-fill nav-icon text-info"></i>
                 <p> Presupuesto de gastos</p>
               </a>
@@ -532,7 +538,7 @@
                         <p> </p>
                      </a>
                   </li> -->
-            <li class="nav-item" *ngIf="canAnyWindowPermission(['certipresu', 'reintegradas'], 1)">
+            <li class="nav-item" *ngIf="canAnyWindowPermission(['certipresu', 'reintegradas'], 1)" routerLinkActive="menu-open">
               <a href="#" class="nav-link">
                 <i class="bi-bookmark-check-fill nav-icon text-info"></i>
                 <p class="font-weight-bold"> Certificaciones
@@ -541,14 +547,14 @@
               </a>
               <ul class="nav nav-treeview">
                 <li class="nav-item" *ngIf="canWindowPermission('certipresu', 1)">
-                  <a routerLink="/certipresu" class="nav-link py-0">
+                  <a routerLink="/certipresu" class="nav-link py-0" [class.disabled]="!canRoute('certipresu')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('certipresu')" [attr.tabindex]="(!canRoute('certipresu')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-plus-fill nav-icon text-info"></i>
                     <p class="small">&nbsp; Certificar</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canWindowPermission('reintegradas', 1)">
-                  <a routerLink="/reintegradas" class="nav-link py-0">
+                  <a routerLink="/reintegradas" class="nav-link py-0" [class.disabled]="!canRoute('reintegradas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('reintegradas')" [attr.tabindex]="(!canRoute('reintegradas')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi-file-minus-fill nav-icon text-info"></i>
                     <p class="small">&nbsp; Reintegrar</p>
@@ -557,89 +563,89 @@
               </ul>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('tramipresu', 1)">
-              <a routerLink="/tramipresu" class="nav-link">
+              <a routerLink="/tramipresu" class="nav-link" [class.disabled]="!canRoute('tramipresu')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('tramipresu')" [attr.tabindex]="(!canRoute('tramipresu')) ? -1 : null">
                 <i class="bi-badge-tm-fill nav-icon text-info"></i>
                 <p> Trámites presupuestarios</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('reformas', 1)">
-              <a routerLink="/reformas" class="nav-link">
+              <a routerLink="/reformas" class="nav-link" [class.disabled]="!canRoute('reformas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('reformas')" [attr.tabindex]="(!canRoute('reformas')) ? -1 : null">
                 <i class="bi-bootstrap-reboot nav-icon text-info"></i>
                 <p> Reformas</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('clasificador', 1)">
-              <a routerLink="/clasificador" class="nav-link">
+              <a routerLink="/clasificador" class="nav-link" [class.disabled]="!canRoute('clasificador')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('clasificador')" [attr.tabindex]="(!canRoute('clasificador')) ? -1 : null">
                 <i class="bi-bezier nav-icon text-info"></i>
                 <p> Clasificador</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['comprobacion', 'estsituacion', 'estresultados', 'flujoefectivo', 'ejecupresup', 'unicostos'], 1)" class="nav-item">
+        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['comprobacion', 'estsituacion', 'estresultados', 'flujoefectivo', 'ejecupresup', 'unicostos'], 1)" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-card-list nav-icon text-warning"></i>
             <p> Info financiera
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">6</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canWindowPermission('comprobacion', 1)">
-              <a routerLink="/comprobacion" class="nav-link py-0">
+              <a routerLink="/comprobacion" class="nav-link py-0" [class.disabled]="!canRoute('comprobacion')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('comprobacion')" [attr.tabindex]="(!canRoute('comprobacion')) ? -1 : null">
                 <i class="bi-card-checklist nav-icon text-info"></i>
                 <p> Balance comprobación</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('estsituacion', 1)">
-              <a routerLink="/estsituacion" class="nav-link py-0">
+              <a routerLink="/estsituacion" class="nav-link py-0" [class.disabled]="!canRoute('estsituacion')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('estsituacion')" [attr.tabindex]="(!canRoute('estsituacion')) ? -1 : null">
                 <i class="bi-card-list nav-icon text-info"></i>
                 <p> Estado de situación</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('estresultados', 1)">
-              <a routerLink="/estresultados" class="nav-link py-0">
+              <a routerLink="/estresultados" class="nav-link py-0" [class.disabled]="!canRoute('estresultados')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('estresultados')" [attr.tabindex]="(!canRoute('estresultados')) ? -1 : null">
                 <i class="bi-card-heading nav-icon text-info"></i>
                 <p> Estado de resultados</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('flujoefectivo', 1)">
-              <a routerLink="/flujoefectivo" class="nav-link py-0">
+              <a routerLink="/flujoefectivo" class="nav-link py-0" [class.disabled]="!canRoute('flujoefectivo')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('flujoefectivo')" [attr.tabindex]="(!canRoute('flujoefectivo')) ? -1 : null">
                 <i class="bi-cash-coin nav-icon text-info"></i>
                 <p> Flujo del efectivo</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('ejecupresup', 1)">
-              <a routerLink="/ejecupresup" class="nav-link py-0">
+              <a routerLink="/ejecupresup" class="nav-link py-0" [class.disabled]="!canRoute('ejecupresup')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('ejecupresup')" [attr.tabindex]="(!canRoute('ejecupresup')) ? -1 : null">
                 <i class="bi-file-break nav-icon text-info"></i>
                 <p> Ejecución presupuestaria</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('unicostos', 1)">
-              <a routerLink="/unicostos" class="nav-link py-0">
+              <a routerLink="/unicostos" class="nav-link py-0" [class.disabled]="!canRoute('unicostos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('unicostos')" [attr.tabindex]="(!canRoute('unicostos')) ? -1 : null">
                 <i class="bi-currency-dollar nav-icon text-info"></i>
                 <p> Costos</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['estrfunc', 'ifinan'], 1)" class="nav-item">
+        <li *ngIf="authService.modulo == 2 && canAnyWindowPermission(['estrfunc', 'ifinan'], 1)" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="fa fa-shopping-basket nav-icon text-warning"></i>
             <p> Catálogos
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">2</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canWindowPermission('estrfunc', 1)">
-              <a routerLink="/estrfunc" class="nav-link">
+              <a routerLink="/estrfunc" class="nav-link" [class.disabled]="!canRoute('estrfunc')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('estrfunc')" [attr.tabindex]="(!canRoute('estrfunc')) ? -1 : null">
                 <i class="bi-hdd-stack nav-icon text-info"></i>
                 <p> Estructura Funcional</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canWindowPermission('ifinan', 1)">
-              <a routerLink="/ifinan" class="nav-link">
+              <a routerLink="/ifinan" class="nav-link" [class.disabled]="!canRoute('ifinan')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('ifinan')" [attr.tabindex]="(!canRoute('ifinan')) ? -1 : null">
                 <i class="bi-bank2 nav-icon text-info"></i>
                 <p> Instituciones Financieras</p>
               </a>
@@ -647,7 +653,7 @@
           </ul>
         </li>
         <!-- =============== RRHH ==================== -->
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-speedometer2 nav-icon"></i>
             <p> Dashboard TH
@@ -657,43 +663,43 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-dashboard" class="nav-link">
+              <a routerLink="/th-dashboard" class="nav-link" [class.disabled]="!canRoute('th-dashboard')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-dashboard')" [attr.tabindex]="(!canRoute('th-dashboard')) ? -1 : null">
                 <i class="bi bi-speedometer2 nav-icon"></i>
                 <p class="text-warning">Resumen ejecutivo</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-people nav-icon"></i>
             <p> Administración de Personal
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">4</span>
+              <span class="badge badge-warning right">3</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/personal" class="nav-link">
+              <a routerLink="/personal" class="nav-link" [class.disabled]="!canRoute('personal')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('personal')" [attr.tabindex]="(!canRoute('personal')) ? -1 : null">
                 <i class="fa fa-users nav-icon" aria-hidden="true"></i>
                 <p class="text-warning">Listado de empleados</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-leave" class="nav-link">
+              <a routerLink="/th-leave" class="nav-link" [class.disabled]="!canRoute('th-leave')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-leave')" [attr.tabindex]="(!canRoute('th-leave')) ? -1 : null">
                 <i class="bi bi-calendar2-check nav-icon"></i>
                 <p class="text-warning">Horarios, turnos y vacaciones</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-actions" class="nav-link">
+              <a routerLink="/th-actions" class="nav-link" [class.disabled]="!canRoute('th-actions')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-actions')" [attr.tabindex]="(!canRoute('th-actions')) ? -1 : null">
                 <i class="bi bi-journal-check nav-icon"></i>
                 <p class="text-warning">Documentación legal y acciones</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-person-workspace nav-icon"></i>
             <p> Reclutamiento y Selección
@@ -703,32 +709,32 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-vacancies" class="nav-link">
+              <a routerLink="/th-vacancies" class="nav-link" [class.disabled]="!canRoute('th-vacancies')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-vacancies')" [attr.tabindex]="(!canRoute('th-vacancies')) ? -1 : null">
                 <i class="bi bi-megaphone nav-icon"></i>
                 <p class="text-warning">Vacantes</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-candidates" class="nav-link">
+              <a routerLink="/th-candidates" class="nav-link" [class.disabled]="!canRoute('th-candidates')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-candidates')" [attr.tabindex]="(!canRoute('th-candidates')) ? -1 : null">
                 <i class="bi bi-funnel nav-icon"></i>
                 <p class="text-warning">Candidatos y filtros</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-interviews" class="nav-link">
+              <a routerLink="/th-interviews" class="nav-link" [class.disabled]="!canRoute('th-interviews')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-interviews')" [attr.tabindex]="(!canRoute('th-interviews')) ? -1 : null">
                 <i class="bi bi-ui-checks-grid nav-icon"></i>
                 <p class="text-warning">Entrevistas y pruebas</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-onboarding" class="nav-link">
+              <a routerLink="/th-onboarding" class="nav-link" [class.disabled]="!canRoute('th-onboarding')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-onboarding')" [attr.tabindex]="(!canRoute('th-onboarding')) ? -1 : null">
                 <i class="bi bi-box-arrow-in-right nav-icon"></i>
                 <p class="text-warning">Onboarding e inducción</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-mortarboard nav-icon"></i>
             <p> Desarrollo y Capacitación
@@ -738,32 +744,32 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-training" class="nav-link">
+              <a routerLink="/th-training" class="nav-link" [class.disabled]="!canRoute('th-training')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-training')" [attr.tabindex]="(!canRoute('th-training')) ? -1 : null">
                 <i class="bi bi-journal-bookmark nav-icon"></i>
                 <p class="text-warning">Planes de formación</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-performance" class="nav-link">
+              <a routerLink="/th-performance" class="nav-link" [class.disabled]="!canRoute('th-performance')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-performance')" [attr.tabindex]="(!canRoute('th-performance')) ? -1 : null">
                 <i class="bi bi-clipboard-data nav-icon"></i>
                 <p class="text-warning">Evaluación de desempeño</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-career" class="nav-link">
+              <a routerLink="/th-career" class="nav-link" [class.disabled]="!canRoute('th-career')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-career')" [attr.tabindex]="(!canRoute('th-career')) ? -1 : null">
                 <i class="bi bi-signpost-2 nav-icon"></i>
                 <p class="text-warning">Carrera y sucesión</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-mentoring" class="nav-link">
+              <a routerLink="/th-mentoring" class="nav-link" [class.disabled]="!canRoute('th-mentoring')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-mentoring')" [attr.tabindex]="(!canRoute('th-mentoring')) ? -1 : null">
                 <i class="bi bi-chat-heart nav-icon"></i>
                 <p class="text-warning">Mentoría y coaching</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-cash-coin nav-icon"></i>
             <p> Compensación y Beneficios
@@ -773,26 +779,26 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-payroll" class="nav-link">
+              <a routerLink="/th-payroll" class="nav-link" [class.disabled]="!canRoute('th-payroll')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-payroll')" [attr.tabindex]="(!canRoute('th-payroll')) ? -1 : null">
                 <i class="bi bi-receipt nav-icon"></i>
                 <p class="text-warning">Nómina</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-benefits" class="nav-link">
+              <a routerLink="/th-benefits" class="nav-link" [class.disabled]="!canRoute('th-benefits')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-benefits')" [attr.tabindex]="(!canRoute('th-benefits')) ? -1 : null">
                 <i class="bi bi-heart-pulse nav-icon"></i>
                 <p class="text-warning">Beneficios sociales</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-incentives" class="nav-link">
+              <a routerLink="/th-incentives" class="nav-link" [class.disabled]="!canRoute('th-incentives')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-incentives')" [attr.tabindex]="(!canRoute('th-incentives')) ? -1 : null">
                 <i class="bi bi-award nav-icon"></i>
                 <p class="text-warning">Incentivos y reconocimientos</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-heart nav-icon"></i>
             <p> Bienestar y Cultura
@@ -802,26 +808,26 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-climate" class="nav-link">
+              <a routerLink="/th-climate" class="nav-link" [class.disabled]="!canRoute('th-climate')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-climate')" [attr.tabindex]="(!canRoute('th-climate')) ? -1 : null">
                 <i class="bi bi-bar-chart-line nav-icon"></i>
                 <p class="text-warning">Clima laboral y encuestas</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-wellbeing" class="nav-link">
+              <a routerLink="/th-wellbeing" class="nav-link" [class.disabled]="!canRoute('th-wellbeing')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-wellbeing')" [attr.tabindex]="(!canRoute('th-wellbeing')) ? -1 : null">
                 <i class="bi bi-universal-access nav-icon"></i>
                 <p class="text-warning">Programas de bienestar</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/th-conflicts" class="nav-link">
+              <a routerLink="/th-conflicts" class="nav-link" [class.disabled]="!canRoute('th-conflicts')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-conflicts')" [attr.tabindex]="(!canRoute('th-conflicts')) ? -1 : null">
                 <i class="bi bi-people-fill nav-icon"></i>
                 <p class="text-warning">Conflictos y mediación</p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 5" class="nav-item">
+        <li *ngIf="authService.modulo == 5" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-shield-check nav-icon"></i>
             <p> Cumplimiento y Normativa
@@ -831,19 +837,19 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a routerLink="/th-audit" class="nav-link">
+              <a routerLink="/th-audit" class="nav-link" [class.disabled]="!canRoute('th-audit')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('th-audit')" [attr.tabindex]="(!canRoute('th-audit')) ? -1 : null">
                 <i class="bi bi-clipboard-check nav-icon"></i>
                 <p class="text-warning">Auditorías y reportes legales</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/tthh/entidades" class="nav-link">
+              <a routerLink="/tthh/entidades" class="nav-link" [class.disabled]="!canRoute('tthh/entidades')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('tthh/entidades')" [attr.tabindex]="(!canRoute('tthh/entidades')) ? -1 : null">
                 <i class="bi bi-building nav-icon"></i>
                 <p class="text-warning">Políticas / entidades</p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/tthh/dependencias" class="nav-link">
+              <a routerLink="/tthh/dependencias" class="nav-link" [class.disabled]="!canRoute('tthh/dependencias')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('tthh/dependencias')" [attr.tabindex]="(!canRoute('tthh/dependencias')) ? -1 : null">
                 <i class="bi bi-diagram-2 nav-icon"></i>
                 <p class="text-warning">Estructura y dependencias</p>
               </a>
@@ -852,66 +858,66 @@
         </li>
 
         <!-- =============== COACTIVAS =================== -->
-        <li *ngIf="authService.modulo == 6" class="nav-item">
+        <li *ngIf="authService.modulo == 6" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-gear nav-icon"></i>
             <p> Carteras Vencidas
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">4</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
 
             <li class="nav-item">
-              <a routerLink="/cv-clientes" class="nav-link">
+              <a routerLink="/cv-clientes" class="nav-link" [class.disabled]="!canRoute('cv-clientes')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('cv-clientes')" [attr.tabindex]="(!canRoute('cv-clientes')) ? -1 : null">
                 <i class="fa fa-id-badge" aria-hidden="true"></i>
                 <p class="text-warning"> C.V. Clientes </p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/cv-facturas" class="nav-link">
+              <a routerLink="/cv-facturas" class="nav-link" [class.disabled]="!canRoute('cv-facturas')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('cv-facturas')" [attr.tabindex]="(!canRoute('cv-facturas')) ? -1 : null">
                 <i class="fa fa-building-o" aria-hidden="true"></i>
                 <p class="text-warning"> C.V. Facturas </p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/cv-abonados" class="nav-link">
+              <a routerLink="/cv-abonados" class="nav-link" [class.disabled]="!canRoute('cv-abonados')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('cv-abonados')" [attr.tabindex]="(!canRoute('cv-abonados')) ? -1 : null">
                 <i class="fa fa-address-card-o" aria-hidden="true"></i>
                 <p class="text-warning"> C.V. Abonados </p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/cv-rubros" class="nav-link">
+              <a routerLink="/cv-rubros" class="nav-link" [class.disabled]="!canRoute('cv-rubros')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('cv-rubros')" [attr.tabindex]="(!canRoute('cv-rubros')) ? -1 : null">
                 <i class="fa fa-cubes" aria-hidden="true"></i>
                 <p class="text-warning"> C.V. Rubros </p>
               </a>
             </li>
           </ul>
         </li>
-        <li *ngIf="authService.modulo == 6" class="nav-item">
+        <li *ngIf="authService.modulo == 6" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-stars"></i>
             <p> Remisión I/M/R
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">3</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
 
             <li class="nav-item">
-              <a routerLink="/remision" class="nav-link">
+              <a routerLink="/remision" class="nav-link" [class.disabled]="!canRoute('remision')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('remision')" [attr.tabindex]="(!canRoute('remision')) ? -1 : null">
                 <i class="bi bi-book-half"></i>
                 <p class="text-warning"> Remisión </p>
               </a>
             </li>
             <li class="nav-item">
-              <a routerLink="/condonaciones" class="nav-link">
+              <a routerLink="/condonaciones" class="nav-link" [class.disabled]="!canRoute('condonaciones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('condonaciones')" [attr.tabindex]="(!canRoute('condonaciones')) ? -1 : null">
                 <i class="bi bi-file-earmark-plus"></i>
                 <p class="text-warning"> Solicitar exoneración </p>
               </a>
             </li>
             <li class="nav-item" *ngIf="puedeAprobarCondonaciones">
-              <a routerLink="/condonaciones-pendientes" class="nav-link">
+              <a routerLink="/condonaciones-pendientes" class="nav-link" [class.disabled]="!canRoute('condonaciones-pendientes')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('condonaciones-pendientes')" [attr.tabindex]="(!canRoute('condonaciones-pendientes')) ? -1 : null">
                 <i class="bi bi-list-check"></i>
                 <p class="text-warning"> Aprobar exoneraciones </p>
               </a>
@@ -921,60 +927,60 @@
         <!-- =============== ADMINISTRACION CENTRAL ==================== -->
         <li
           *ngIf="authService.modulo == 7 && canAnySection(['AC_UTIL_DOCS','AC_UTIL_USUARIOS','AC_UTIL_REPORTES','AC_UTIL_ACCESS','AC_UTIL_SWAGGER','AC_UTIL_CORREOS'])"
-          class="nav-item">
+          class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi-gear nav-icon"></i>
             <p> Utilería
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">7</span>
+              <span class="badge badge-warning right">8</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canSection('AC_UTIL_DOCS') && canWindowPermission('documentos', 1)">
-              <a routerLink="/documentos" class="nav-link" [class.disabled]="!canWindowPermission('documentos', 1)">
+              <a routerLink="/documentos" class="nav-link" [class.disabled]="(!canWindowPermission('documentos', 1)) || !canRoute('documentos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('documentos', 1)) || !canRoute('documentos')" [attr.tabindex]="((!canWindowPermission('documentos', 1)) || !canRoute('documentos')) ? -1 : null">
                 <i class="bi bi-file-text-fill nav-icon"></i>
                 <p class="text-warning"> Documentos de respaldo</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('AC_UTIL_USUARIOS') && canWindowPermission('usuarios', 1)">
-              <a class="nav-link" (click)="navUsuario()" routerLink=""
-                [class.disabled]="!canWindowPermission('usuarios', 1)">
+              <a class="nav-link" href="#" (click)="$event.preventDefault(); navUsuario(); closeSidebar()"
+                [class.disabled]="!canWindowPermission('usuarios', 1)" [attr.aria-disabled]="!canWindowPermission('usuarios', 1)" [attr.tabindex]="(!canWindowPermission('usuarios', 1)) ? -1 : null">
                 <i class="bi-people"></i>
                 <p class="text-warning">&nbsp; Usuarios</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('AC_UTIL_REPORTES') && canWindowPermission('reportesjr', 1)">
-              <a routerLink="/reportesjr" class="nav-link" [class.disabled]="!canWindowPermission('reportesjr', 1)">
+              <a routerLink="/reportesjr" class="nav-link" [class.disabled]="(!canWindowPermission('reportesjr', 1)) || !canRoute('reportesjr')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('reportesjr', 1)) || !canRoute('reportesjr')" [attr.tabindex]="((!canWindowPermission('reportesjr', 1)) || !canRoute('reportesjr')) ? -1 : null">
                 <i class="bi bi-file-text-fill nav-icon"></i>
                 <p class="text-warning">Cargar Reportes</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="(canSection('AC_UTIL_REPORTES') || authService.idusuario == 1) && canWindowPermission('configuracion-impresion', 1)">
-              <a routerLink="/admin/configuracion-impresion" class="nav-link" [class.disabled]="!canWindowPermission('configuracion-impresion', 1)">
+              <a routerLink="/admin/configuracion-impresion" class="nav-link" [class.disabled]="(!canWindowPermission('configuracion-impresion', 1)) || !canRoute('admin/configuracion-impresion')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('configuracion-impresion', 1)) || !canRoute('admin/configuracion-impresion')" [attr.tabindex]="((!canWindowPermission('configuracion-impresion', 1)) || !canRoute('admin/configuracion-impresion')) ? -1 : null">
                 <i class="bi bi-printer-fill nav-icon"></i>
                 <p class="text-warning">Configuracion de impresion</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="authService.idusuario == 1 || canWindowPermission('admin-access-control', 5)">
-              <a routerLink="/admin/access-control" class="nav-link" [class.disabled]="!(authService.idusuario == 1 || canWindowPermission('admin-access-control', 5))">
+              <a routerLink="/admin/access-control" class="nav-link" [class.disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-access-control', 5))) || !canRoute('admin/access-control')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-access-control', 5))) || !canRoute('admin/access-control')" [attr.tabindex]="((!(authService.idusuario == 1 || canWindowPermission('admin-access-control', 5))) || !canRoute('admin/access-control')) ? -1 : null">
                 <i class="bi bi-shield-lock nav-icon"></i>
                 <p class="text-warning">Accesos y permisos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="authService.idusuario == 1 || canWindowPermission('admin-correos', 5)">
-              <a routerLink="/admin/correos" class="nav-link" [class.disabled]="!(authService.idusuario == 1 || canWindowPermission('admin-correos', 5))">
+              <a routerLink="/admin/correos" class="nav-link" [class.disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-correos', 5))) || !canRoute('admin/correos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-correos', 5))) || !canRoute('admin/correos')" [attr.tabindex]="((!(authService.idusuario == 1 || canWindowPermission('admin-correos', 5))) || !canRoute('admin/correos')) ? -1 : null">
                 <i class="fa fa-envelope-o" aria-hidden="true"> </i>
                 <p class="text-warning">Administracion de Correos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="authService.idusuario == 1 || canWindowPermission('admin-mobile-apk', 5)">
-              <a routerLink="/admin/mobile-apk" class="nav-link" [class.disabled]="!(authService.idusuario == 1 || canWindowPermission('admin-mobile-apk', 5))">
+              <a routerLink="/admin/mobile-apk" class="nav-link" [class.disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-mobile-apk', 5))) || !canRoute('admin/mobile-apk')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!(authService.idusuario == 1 || canWindowPermission('admin-mobile-apk', 5))) || !canRoute('admin/mobile-apk')" [attr.tabindex]="((!(authService.idusuario == 1 || canWindowPermission('admin-mobile-apk', 5))) || !canRoute('admin/mobile-apk')) ? -1 : null">
                 <i class="bi bi-phone nav-icon"></i>
                 <p class="text-warning">Versiones APK Mobile</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="authService.idusuario == 1">
-              <a routerLink="/admin/auditoria-peticiones" class="nav-link">
+              <a routerLink="/admin/auditoria-peticiones" class="nav-link" [class.disabled]="!canRoute('admin/auditoria-peticiones')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('admin/auditoria-peticiones')" [attr.tabindex]="(!canRoute('admin/auditoria-peticiones')) ? -1 : null">
                 <i class="bi bi-list-check nav-icon"></i>
                 <p class="text-warning">Auditoría de peticiones</p>
               </a>
@@ -985,46 +991,46 @@
 
         <li
           *ngIf="authService.modulo == 8 && canAnySection(['GD_DASHBOARD','GD_DOCUMENTOS','GD_INBOX','GD_ALERTS','GD_EXPEDIENTES','GD_CFG_SYSTEM','GD_CFG_CCD','GD_CFG_TRD','GD_CFG_TIPOS','GD_PERFIL'])"
-          class="nav-item gd-menu">
+          class="nav-item gd-menu" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-folder2-open nav-icon" style="font-size: 15px;"> </i>
             <p> Gestión Documental
               <i class="fas fa-angle-right right"></i>
-              <span class="badge badge-warning right">5</span>
+              <span class="badge badge-warning right">12</span>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canSection('GD_DASHBOARD')">
-              <a routerLink="/gd/dashboard" class="nav-link">
+              <a routerLink="/gd/dashboard" class="nav-link" [class.disabled]="!canRoute('gd/dashboard')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/dashboard')" [attr.tabindex]="(!canRoute('gd/dashboard')) ? -1 : null">
                 <i class="bi bi-speedometer2 nav-icon"></i>
                 <p class="text-warning"> Dashboard</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('GD_DOCUMENTOS')">
-              <a routerLink="/gd/documentos" class="nav-link">
+              <a routerLink="/gd/documentos" class="nav-link" [class.disabled]="!canRoute('gd/documentos')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/documentos')" [attr.tabindex]="(!canRoute('gd/documentos')) ? -1 : null">
                 <i class="bi bi-file-earmark-text nav-icon"></i>
                 <p class="text-warning"> Documentos</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('GD_INBOX')">
-              <a routerLink="/gd/inbox" class="nav-link">
+              <a routerLink="/gd/inbox" class="nav-link" [class.disabled]="!canRoute('gd/inbox')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/inbox')" [attr.tabindex]="(!canRoute('gd/inbox')) ? -1 : null">
                 <i class="bi bi-inbox nav-icon"></i>
                 <p class="text-warning"> Bandeja</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('GD_ALERTS')">
-              <a routerLink="/gd/alerts" class="nav-link">
+              <a routerLink="/gd/alerts" class="nav-link" [class.disabled]="!canRoute('gd/alerts')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/alerts')" [attr.tabindex]="(!canRoute('gd/alerts')) ? -1 : null">
                 <i class="bi bi-bell nav-icon"></i>
                 <p class="text-warning"> Alertas</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('GD_EXPEDIENTES')">
-              <a routerLink="/gd/case-files" class="nav-link">
+              <a routerLink="/gd/case-files" class="nav-link" [class.disabled]="!canRoute('gd/case-files')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/case-files')" [attr.tabindex]="(!canRoute('gd/case-files')) ? -1 : null">
                 <i class="bi bi-archive nav-icon"></i>
                 <p class="text-warning"> Expedientes</p>
               </a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" routerLinkActive="menu-open">
               <a href="#" class="nav-link">
                 <i class="bi bi-gear nav-icon"></i>
                 <p class="text-warning font-weight-bold"> Configuración
@@ -1033,49 +1039,49 @@
               </a>
               <ul class="nav nav-treeview">
                 <li class="nav-item" *ngIf="canSection('GD_CFG_SYSTEM')">
-                  <a routerLink="/gd/settings/system" class="nav-link py-0">
+                  <a routerLink="/gd/settings/system" class="nav-link py-0" [class.disabled]="!canRoute('gd/settings/system')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/settings/system')" [attr.tabindex]="(!canRoute('gd/settings/system')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-sliders nav-icon"></i>
                     <p class="small text-warning"> Sistema</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canSection('GD_CFG_CCD')">
-                  <a routerLink="/gd/settings/ccd" class="nav-link py-0">
+                  <a routerLink="/gd/settings/ccd" class="nav-link py-0" [class.disabled]="!canRoute('gd/settings/ccd')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/settings/ccd')" [attr.tabindex]="(!canRoute('gd/settings/ccd')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-diagram-3 nav-icon"></i>
                     <p class="small text-warning"> CCD</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canSection('GD_CFG_TRD')">
-                  <a routerLink="/gd/settings/trd" class="nav-link py-0">
+                  <a routerLink="/gd/settings/trd" class="nav-link py-0" [class.disabled]="!canRoute('gd/settings/trd')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/settings/trd')" [attr.tabindex]="(!canRoute('gd/settings/trd')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-calendar-range nav-icon"></i>
                     <p class="small text-warning"> TRD</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/tthh/entidades" class="nav-link py-0">
+                  <a routerLink="/tthh/entidades" class="nav-link py-0" [class.disabled]="!canRoute('tthh/entidades')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('tthh/entidades')" [attr.tabindex]="(!canRoute('tthh/entidades')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-building nav-icon"></i>
                     <p class="small text-warning"> Entidades (TTHH)</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canSection('GD_CFG_TIPOS')">
-                  <a routerLink="/gd/settings/document-types" class="nav-link py-0">
+                  <a routerLink="/gd/settings/document-types" class="nav-link py-0" [class.disabled]="!canRoute('gd/settings/document-types')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/settings/document-types')" [attr.tabindex]="(!canRoute('gd/settings/document-types')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-file-earmark-medical nav-icon"></i>
                     <p class="small text-warning"> Tipos de documento</p>
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a routerLink="/tthh/dependencias" class="nav-link py-0">
+                  <a routerLink="/tthh/dependencias" class="nav-link py-0" [class.disabled]="!canRoute('tthh/dependencias')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('tthh/dependencias')" [attr.tabindex]="(!canRoute('tthh/dependencias')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-diagram-2 nav-icon"></i>
                     <p class="small text-warning"> Dependencias (TTHH)</p>
                   </a>
                 </li>
                 <li class="nav-item" *ngIf="canSection('GD_PERFIL')">
-                  <a routerLink="/gd/my-profile" class="nav-link py-0">
+                  <a routerLink="/gd/my-profile" class="nav-link py-0" [class.disabled]="!canRoute('gd/my-profile')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="!canRoute('gd/my-profile')" [attr.tabindex]="(!canRoute('gd/my-profile')) ? -1 : null">
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                     <i class="bi bi-person-circle nav-icon"></i>
                     <p class="small text-warning"> Mi Perfil GD</p>
@@ -1087,7 +1093,7 @@
           </ul>
         </li>
 
-        <li *ngIf="authService.modulo == 7 && canAnySection(['AC_SRI_COMPROB','AC_SRI_FIRMA'])" class="nav-item">
+        <li *ngIf="authService.modulo == 7 && canAnySection(['AC_SRI_COMPROB','AC_SRI_FIRMA'])" class="nav-item" routerLinkActive="menu-open">
           <a href="#" class="nav-link bg-info">
             <i class="bi bi-scissors nav-icon"></i>
             <p> SRI
@@ -1097,13 +1103,13 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item" *ngIf="canSection('AC_SRI_COMPROB') && canWindowPermission('tabla4', 1)">
-              <a routerLink="/tabla4" class="nav-link" [class.disabled]="!canWindowPermission('tabla4', 1)">
+              <a routerLink="/tabla4" class="nav-link" [class.disabled]="(!canWindowPermission('tabla4', 1)) || !canRoute('tabla4')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('tabla4', 1)) || !canRoute('tabla4')" [attr.tabindex]="((!canWindowPermission('tabla4', 1)) || !canRoute('tabla4')) ? -1 : null">
                 <i class="bi bi-eraser nav-icon"></i>
                 <p class="text-warning"> Comprobantes SRI</p>
               </a>
             </li>
             <li class="nav-item" *ngIf="canSection('AC_SRI_FIRMA') && canWindowPermission('definir', 1)">
-              <a class="nav-link" routerLink="/definir" [class.disabled]="!canWindowPermission('definir', 1)">
+              <a class="nav-link" routerLink="/definir" [class.disabled]="(!canWindowPermission('definir', 1)) || !canRoute('definir')" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeSidebar()" [attr.aria-disabled]="(!canWindowPermission('definir', 1)) || !canRoute('definir')" [attr.tabindex]="((!canWindowPermission('definir', 1)) || !canRoute('definir')) ? -1 : null">
                 <i class="bi-people"></i>
                 <p class="text-warning">&nbsp; Firma Electrónica</p>
               </a>

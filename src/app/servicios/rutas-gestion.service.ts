@@ -13,8 +13,8 @@ export class RutasGestionService {
     if(origen)params=params.set('origen',origen);if(destino)params=params.set('destino',destino);
     return this.http.get<any>(this.base+'/cuentas',{params});
   }
-  historial(ruta:number|null,cuenta:number|null,page=0) {
-    let params=new HttpParams().set('page',page).set('size',20);
+  historial(ruta:number|null,cuenta:number|null,page=0,size=20) {
+    let params=new HttpParams().set('page',page).set('size',size);
     if(ruta)params=params.set('ruta',ruta);if(cuenta)params=params.set('cuenta',cuenta);
     return this.http.get<any>(this.base+'/historial',{params}).pipe(map(p=>({...p,content:p.content.map((fila:any)=>{
       let cambio:any={};try{cambio=JSON.parse(fila.objectJson||'{}');}catch{}

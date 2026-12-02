@@ -52,6 +52,14 @@ export class ListarAbonadosComponent implements OnInit {
   pdfAlcance: 'pagina' | 'todos' = 'pagina';
   tipoReportePdf: 'listado' | 'medidores-antiguos' = 'listado';
   fechaCorteMedidores = new Date().toLocaleDateString('en-CA');
+  aniosMedidores = 7;
+  m3Medidores = 5000;
+
+  get criteriosMedidoresValidos(): boolean {
+    return !!this.fechaCorteMedidores && Number.isInteger(this.aniosMedidores) && this.aniosMedidores >= 0
+      && this.aniosMedidores < Number(this.fechaCorteMedidores.slice(0, 4))
+      && typeof this.m3Medidores === 'number' && Number.isFinite(this.m3Medidores) && this.m3Medidores >= 0;
+  }
   generandoReporteMedidores = false;
   excelAlcance: 'pagina' | 'todos' = 'pagina';
   excelFiltrado = false;
@@ -667,12 +675,12 @@ export class ListarAbonadosComponent implements OnInit {
   }
 
   private async pdfMedidoresAntiguos(formato: 'pdf' | 'excel' = 'pdf'): Promise<void> {
-    if (!this.fechaCorteMedidores || this.generandoReporteMedidores) return;
+    if (!this.criteriosMedidoresValidos || this.generandoReporteMedidores) return;
     this.generandoReporteMedidores = true;
     this.loadingService.showLoading();
     try {
       const reporte = await firstValueFrom(
-        this.aboService.getReporteMedidoresAntiguos(this.fechaCorteMedidores).pipe(timeout(45000))
+        this.aboService.getReporteMedidoresAntiguos(this.fechaCorteMedidores, this.aniosMedidores, this.m3Medidores).pipe(timeout(45000))
       );
       const estados: Record<number, string> = { 0: 'Eliminado', 1: 'Activo', 2: 'Suspendido', 3: 'Retirado' };
       const encabezados = ['Cuenta', 'Medidor', 'Cliente', 'Ruta', 'Categoría', 'Estado', 'Instalación',

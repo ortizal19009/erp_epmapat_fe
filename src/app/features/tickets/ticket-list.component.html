@@ -1,0 +1,16 @@
+<section class="content mt-1 pt-1 px-0 tickets-page roboto"><div class="container-fluid">
+  <header class="ticket-heading cabecera sombra border rounded">
+    <h1 class="h4 m-0 font-weight-bold"><i class="fas fa-ticket-alt mr-2" aria-hidden="true"></i>Tickets y atenci&oacute;n</h1>
+    <a *ngIf="authorized" routerLink="nuevo" class="btn btn-outline-light btn-sm"><i class="fa fa-plus-square mr-1" aria-hidden="true"></i>Nuevo ticket</a>
+  </header>
+  <div *ngIf="error" class="alert alert-danger" role="alert">{{ error }} <button class="btn btn-sm btn-outline-danger ml-2" (click)="load(page)" [disabled]="loading">Reintentar</button></div>
+  <div class="card sombra"><div class="card-header d-flex align-items-center justify-content-between"><h2 class="card-title">Bandeja de atención</h2><button class="btn btn-sm btn-outline-secondary" (click)="load(page)" [disabled]="loading">Actualizar</button></div>
+    <p *ngIf="loading" class="p-4" role="status">Cargando tickets…</p>
+    <div class="table-responsive" *ngIf="!loading && tickets.length"><table class="table table-hover table-bordered table-sm mb-0"><caption class="sr-only">Tickets visibles para el usuario actual</caption>
+      <thead class="cabecera text-center"><tr><th>Folio</th><th>Estado</th><th>Solicitante</th><th>Canal</th><th>Registro</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+      <tbody><tr *ngFor="let ticket of tickets"><td><a [routerLink]="[ticket.id]">{{ ticket.folio }}</a></td><td><span class="badge badge-info ticket-status">{{ labels[ticket.estado] }}</span></td><td>{{ ticket.solicitante }}</td><td>{{ ticket.canal }}</td><td>{{ ticket.createdAt | date:'dd/MM/yyyy HH:mm':'-0500' }}</td><td><a [routerLink]="[ticket.id]" class="btn btn-sm btn-outline-primary" [attr.aria-label]="'Abrir ' + ticket.folio">Ver detalle</a></td></tr></tbody>
+    </table></div>
+    <div *ngIf="!loading && !error && !tickets.length" class="empty-state"><i class="fas fa-ticket-alt fa-2x mb-3" aria-hidden="true"></i><h2>{{ page ? 'No hay más tickets' : 'Su bandeja está vacía' }}</h2><p>{{ page ? 'Regrese a la página anterior.' : 'Los tickets creados o asignados aparecerán aquí.' }}</p></div>
+    <nav *ngIf="authorized" class="card-footer detalle ticket-pagination" aria-label="Paginación de tickets"><button class="btn btn-outline-secondary btn-sm" [disabled]="loading || page === 0" (click)="load(page - 1)">Anterior</button><span>Página {{ page + 1 }} · hasta {{ size }} registros</span><button class="btn btn-outline-secondary btn-sm" [disabled]="loading || tickets.length < size" (click)="load(page + 1)">Siguiente</button></nav>
+  </div>
+</div></section>

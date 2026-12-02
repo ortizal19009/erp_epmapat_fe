@@ -1,0 +1,129 @@
+:host {
+  display: block;
+}
+
+.ticket-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin: 0 0 1rem;
+  padding: .5rem .75rem;
+}
+
+.ticket-toolbar, .ticket-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.ticket-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  font-size: .85rem;
+}
+
+.ticket-status {
+  white-space: normal;
+  text-align: left;
+}
+
+.tickets-page .table td {
+  vertical-align: middle;
+}
+
+.tickets-page .card-header {
+  padding: .6rem .8rem;
+}
+
+.tickets-page .card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tickets-page label {
+  font-size: .875rem;
+  margin-bottom: .25rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.empty-state h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ticket-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+
+.ticket-facts dt {
+  font-size: .8rem;
+}
+
+.ticket-facts dd {
+  margin: .15rem 0;
+  overflow-wrap: anywhere;
+}
+
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ticket-timeline {
+  list-style: none;
+  padding-left: 1rem;
+  border-left: 2px solid var(--bgcolor1);
+}
+
+.ticket-timeline li {
+  position: relative;
+  padding: 0 0 1.25rem 1rem;
+}
+
+.ticket-timeline li::before {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bgcolor1);
+  left: -22px;
+  top: 5px;
+}
+
+.ticket-timeline time {
+  font-size: .8rem;
+}
+
+.solution {
+  border-left: 3px solid var(--bgcolor1);
+  padding: .5rem .75rem;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+@media (max-width: 576px) {
+  .ticket-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .ticket-heading h1 {
+    font-size: 1.2rem;
+  }
+}

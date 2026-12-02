@@ -406,14 +406,21 @@
             <label for="tipoReporteAbonados">Reporte</label>
             <select id="tipoReporteAbonados" class="form-control form-control-sm" [(ngModel)]="tipoReportePdf">
               <option value="listado">Listado de abonados</option>
-              <option value="medidores-antiguos">Medidores mayores a 7 años y 5.000 m³</option>
+              <option value="medidores-antiguos">Medidores por antigüedad y acumulado</option>
             </select>
           </div>
           <div *ngIf="tipoReportePdf === 'medidores-antiguos'" class="form-group mb-2">
             <label for="fechaCorteMedidores">Fecha de corte</label>
             <input id="fechaCorteMedidores" type="date" class="form-control form-control-sm"
               [(ngModel)]="fechaCorteMedidores" required>
-            <small class="text-muted">Total de medidores con más de 7 años y acumulado mayor a 5.000 m³ desde su instalación. Incluye todas las cuentas, sin aplicar los filtros del listado.</small>
+            <label for="aniosMedidores" class="mt-2">Antigüedad mayor a (años)</label>
+            <input id="aniosMedidores" type="number" class="form-control form-control-sm"
+              [(ngModel)]="aniosMedidores" min="0" step="1" required>
+            <label for="m3Medidores" class="mt-2">Acumulado mayor a (m³)</label>
+            <input id="m3Medidores" type="number" class="form-control form-control-sm"
+              [(ngModel)]="m3Medidores" min="0" step="any" required>
+            <small class="text-muted">Incluye medidores que superen ambos valores al corte. Incluye todas las cuentas, sin aplicar los filtros del listado.</small>
+            <small *ngIf="!criteriosMedidoresValidos" class="text-danger d-block">Ingrese una fecha, años enteros y m³ válidos, sin valores negativos.</small>
           </div>
 
           <!-- Info de lo que se va a imprimir -->
@@ -455,12 +462,12 @@
 
           <div class='row justify-content-center mt-3'>
             <button type='button' class='btn btn-success btn-sm mx-1' data-dismiss='modal' (click)="pdf()"
-              [disabled]="generandoReporteMedidores || (tipoReportePdf === 'medidores-antiguos' && !fechaCorteMedidores)"
+              [disabled]="generandoReporteMedidores || (tipoReportePdf === 'medidores-antiguos' && !criteriosMedidoresValidos)"
               [attr.data-target]="otraPagina || tipoReportePdf === 'medidores-antiguos' ? null : '#pdf'" data-toggle="modal">
               <i class="fa fa-check-circle"></i>&nbsp; Generar PDF</button>
             <button *ngIf="tipoReportePdf === 'medidores-antiguos'" type="button"
               class="btn btn-success btn-sm mx-1" data-dismiss="modal" (click)="excelMedidoresAntiguos()"
-              [disabled]="generandoReporteMedidores || !fechaCorteMedidores">
+              [disabled]="generandoReporteMedidores || !criteriosMedidoresValidos">
               <i class="bi bi-file-earmark-excel"></i>&nbsp; Generar Excel</button>
             <button type='button' class='btn btn-sm btn-outline-success btn-sm mx-1' data-dismiss='modal'>
               <i class="bi bi-x-circle"></i> Cancelar</button>

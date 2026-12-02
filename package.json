@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:rrhh": "ng test --configuration=rrhh --watch=false --browsers=ChromeHeadless --include=src/app/componentes/rrhh/th-leave/th-leave.component.spec.ts"
+    "test:rrhh": "ng test --configuration=rrhh --watch=false --browsers=ChromeHeadless --include=src/app/componentes/rrhh/th-leave/th-leave.component.spec.ts",
+    "check:utf8:tickets": "node scripts/check-tickets-utf8.cjs",
+    "check:sidebar": "node scripts/audit-sidebar.cjs",
+    "test:sidebar": "ng test --configuration=sidebar --watch=false --browsers=ChromeHeadless"
   },
   "private": true,
   "dependencies": {

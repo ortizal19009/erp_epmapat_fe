@@ -27,6 +27,8 @@ export class ListarInteresesComponent implements OnInit {
   arrCalculoInteres: any = [];
   totInteres: number = 0;
   idfactura: number;
+  mensajeCalculo = '';
+  calculando = false;
   constructor(
     public interService: InteresesService,
     public router: Router,
@@ -255,8 +257,28 @@ export class ListarInteresesComponent implements OnInit {
     });
   }
   async calcularInteres() {
-    let factura = await this.s_facturas.getByIdAsync(+this.idfactura!);
-
+    const idfactura = Number(this.idfactura);
+    this.factura = new Facturas();
+    this.totInteres = 0;
+    this.mensajeCalculo = '';
+    if (!Number.isSafeInteger(idfactura) || idfactura <= 0) {
+      this.mensajeCalculo = 'Ingrese un ID de factura válido.';
+      return;
+    }
+    this.calculando = true;
+    try {
+      const factura = await this.s_facturas.getByIdAsync(idfactura);
+      const interes = await this.interService.calcularInteresFactura(idfactura);
+      this.factura = factura;
+      this.totInteres = interes;
+      if (factura.fechaconvenio) {
+        this.mensajeCalculo = 'La planilla está en convenio y ya no genera interés.';
+      }
+    } catch {
+      this.mensajeCalculo = 'No se pudo consultar el interés de la factura.';
+    } finally {
+      this.calculando = false;
+    }
   }
 }
 

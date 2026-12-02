@@ -330,6 +330,7 @@ import { AddTrandecompromComponent } from '@comercializacion/contabilidad/transa
 import { ModiDesdetramiteComponent } from '@comercializacion/contabilidad/transaci/modi-desdetramite/modi-desdetramite.component';
 
 const routes: Routes = [
+  { path: 'atencion/tickets', loadChildren: () => import('./features/tickets/tickets.routes').then(m => m.TicketsRoutingModule) },
   //Consumo de Agua
   { path: 'clientes', component: ClientesComponent, canActivate: [AuthGuard] },
   {
@@ -786,9 +787,9 @@ const routes: Routes = [
 
   //Rutas
   { path: 'rutas', component: RutasComponent, canActivate: [AuthGuard] },
-  { path: 'add-rutas', component: RutaFormularioComponent, canActivate: [AuthGuard] },
-  { path: 'editar-ruta/:id', component: RutaFormularioComponent, canActivate: [AuthGuard] },
-  { path: 'modificar-rutas', component: RutaFormularioComponent, canActivate: [AuthGuard] },
+  { path: 'add-rutas', component: RutaFormularioComponent, canActivate: [AuthGuard], data: { windowPermission: 'rutas' } },
+  { path: 'editar-ruta/:id', component: RutaFormularioComponent, canActivate: [AuthGuard], data: { windowPermission: 'rutas' } },
+  { path: 'modificar-rutas', component: RutaFormularioComponent, canActivate: [AuthGuard], data: { windowPermission: 'rutas' } },
   { path: 'info-ruta', component: InfoRutaComponent, canActivate: [AuthGuard] },
   {
     path: 'add-ruta-lector',

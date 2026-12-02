@@ -105,6 +105,7 @@ export class ReadOnlyUiService {
       'detalle-planilla': 'facturas', 'add-homologa': 'niifcuentas', 'conciliaban': 'bancos',
       'info-liquida': 'beneficiarios', 'info-ifinan': 'ifinan', 'info-ifina': 'ifinan',
       'info-aguatramite': 'aguatramite',
+      'add-rutas': 'rutas', 'editar-ruta': 'rutas', 'modificar-rutas': 'rutas',
     };
     const normalized = String(route || sessionStorage.getItem('ventana') || '').trim().toLowerCase().replace(/^\//, '');
     return aliases[normalized] || normalized.replace(/^(add|modi|modificar|info|detalle|detalles|imp|gene|control|buscar|anular|impor)[-_]?/, '');

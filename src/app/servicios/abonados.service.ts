@@ -51,9 +51,9 @@ export interface AbonadoGeoUploadItemResultDto {
 export class AbonadosService {
   constructor(private http: HttpClient) { }
 
-  getReporteMedidoresAntiguos(fechaCorte: string): Observable<ReporteMedidoresAntiguos> {
+  getReporteMedidoresAntiguos(fechaCorte: string, anios = 7, m3 = 5000): Observable<ReporteMedidoresAntiguos> {
     return this.http.get<ReporteMedidoresAntiguos>(`${baseUrl}/reportes/medidores-antiguos`, {
-      params: { fechaCorte },
+      params: { fechaCorte, anios, m3 },
     });
   }
 

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "files": [
+    "tests/tickets.main.ts",
+    "src/polyfills.ts"
+  ],
+  "include": [
+    "src/app/features/tickets/**/*.spec.ts",
+    "src/**/*.d.ts"
+  ],
+  "compilerOptions": {
+    "rootDir": "."
+  }
+}

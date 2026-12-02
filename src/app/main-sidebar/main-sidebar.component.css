@@ -153,3 +153,20 @@
       font-size: .76rem !important;
    }
 }
+
+/* Use the active colors from AdminLTE for every submenu, including fixed text utilities. */
+.nav-sidebar .nav-treeview .nav-link.active > p,
+.nav-sidebar .nav-treeview .nav-link.active > .nav-icon {
+   color: inherit !important;
+}
+
+.nav-sidebar .nav-link.disabled {
+   pointer-events: none;
+   cursor: not-allowed;
+}
+
+.nav-sidebar .nav-link:focus-visible,
+.sidebar-close-btn:focus-visible {
+   outline: 2px solid currentColor;
+   outline-offset: -2px;
+}

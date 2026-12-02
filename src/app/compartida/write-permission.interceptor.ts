@@ -53,6 +53,8 @@ export class WritePermissionInterceptor implements HttpInterceptor {
   }
 
   private isTechnicalRequest(url: string): boolean {
+    const ticketBase = `${environment.API_URL.replace(/\/$/, '')}/api/v1/tickets`;
+    if (url === ticketBase || url.startsWith(`${ticketBase}/`)) return true; // Dedicated server-side ticket permissions.
     const normalized = url.toLowerCase();
     if (normalized.includes("/api/nc-endosos")) return true; // Server checks dedicated permissions for every action.
     return normalized.includes('/usuarios/login')
@@ -103,6 +105,9 @@ export class WritePermissionInterceptor implements HttpInterceptor {
       'modiemision': 'emisiones',
       'gene-emision': 'emisiones',
       'rutasxemision': 'emisiones',
+      'add-rutas': 'rutas',
+      'editar-ruta': 'rutas',
+      'modificar-rutas': 'rutas',
       'recal-factura': 'facturacion',
       'detalle-planilla': 'facturas',
       'add-homologa': 'niifcuentas',

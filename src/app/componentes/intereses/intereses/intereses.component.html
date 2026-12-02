@@ -96,7 +96,7 @@
                            <input type="text" class="form-control form-control-sm" placeholder="Id factura"
                               aria-label="Recipient's username" aria-describedby="button-addon2" [(ngModel)]=idfactura>
                            <div class="input-group-append">
-                              <button class="btn btn-outline-info btn-sm" (click)="calcularInteres()" type="button"
+                              <button class="btn btn-outline-info btn-sm" (click)="calcularInteres()" [disabled]="calculando" type="button"
                                  id="button-addon2">Calcular</button>
                            </div>
                         </div>
@@ -113,6 +113,7 @@
                         </h6>
                      </div>
                   </div>
+                  <p *ngIf="mensajeCalculo" role="status">{{ mensajeCalculo }}</p>
                   <div class="row">
                      <div class="col-sm-12">
                         <table class="table table-sm table-hover table-bordered">
