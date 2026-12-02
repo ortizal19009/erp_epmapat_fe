@@ -224,6 +224,11 @@
               "tsConfig": "tsconfig.sidebar-spec.json",
               "main": "tests/sidebar.main.ts",
               "scripts": []
+            },
+            "fecfactura-recrear": {
+              "tsConfig": "tsconfig.fecfactura-recrear-spec.json",
+              "main": "tests/fecfactura-recrear.main.ts",
+              "scripts": []
             }
           }
         }

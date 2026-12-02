@@ -1316,55 +1316,51 @@ export class FecfacturaComponent implements OnInit {
       error: (e) => console.error(e),
     });
   }
+  puedeRecrearFactura(factura: any): boolean {
+    const estado = String(factura?.estado || '').trim().toUpperCase();
+    return !['A', 'O', 'X', 'P'].includes(estado)
+      && !String(factura?.xmlautorizado || '').trim()
+      && !factura?.fechaAutorizacion;
+  }
+
   async reCreateFactura(idfactura: number) {
-    if (!idfactura || this.recreandoFactura) {
+    if (!idfactura || this.recreandoFactura || this.idusuario !== 1) return;
+    if (!this.puedeRecrearFactura(this.factura)) {
+      this.swal('error', 'La factura está autorizada o en proceso. Consulte su estado o recupere el XML autorizado.');
       return;
     }
-
-    const confirmar = confirm(
-      '¿Está seguro que desea eliminar y volver a generar esta factura?'
-    );
-
-    if (!confirmar) {
-      return;
-    }
-
+    if (!confirm('¿Desea reconstruir esta factura electrónica conservando la cabecera y su historial?')) return;
     try {
       this.recreandoFactura = true;
-      const validacionPrevia = await this.construirVistaPreviaTributaria(idfactura);
-      this.validacionSriDetalle = validacionPrevia.detalle;
-      this.validacionSriResumen = validacionPrevia.resumen;
-
-      if (
-        this.tieneInconsistenciasSri(validacionPrevia.detalle) ||
-        this.tieneInconsistenciasSri(validacionPrevia.resumen)
-      ) {
-        this.swal('error', 'La factura tiene inconsistencias entre tarifa IVA y codigo porcentaje. Corrija antes de recrear.');
+      const validacion = await this.construirVistaPreviaTributaria(idfactura);
+      this.validacionSriDetalle = validacion.detalle;
+      this.validacionSriResumen = validacion.resumen;
+      if (this.tieneInconsistenciasSri(validacion.detalle) || this.tieneInconsistenciasSri(validacion.resumen)) {
+        this.swal('error', 'La factura tiene inconsistencias entre tarifa IVA y código porcentaje. Corrija antes de recrear.');
         return;
       }
-
-      // 1) Eliminar factura en el backend
-      await lastValueFrom(this.fecfacService.deleteFecFactura(idfactura));
-      console.log('✅ Factura eliminada correctamente');
-
-      // 2) Generar nuevamente (tu método ya es async)
-      const respuesta: any = await lastValueFrom(
-        this.fecfacService.asegurarFacturaElectronica(idfactura)
-      );
-      console.log('✅ Factura recreada y XML generado');
-      this.validacionSriDetalle = respuesta?.validacionSri?.detalle || [];
-      this.validacionSriResumen = respuesta?.validacionSri?.resumen || [];
-
-      // 3) Opcional: recargar tabla/lista de facturas
-      // this.loadFacturas();
-      // o mostrar un mensaje
-      this.swal('success', 'Factura recreada correctamente');
-    } catch (err) {
-      console.error('❌ Error al recrear factura', err);
-      const mensaje =
-        err instanceof Error
-          ? err.message
-          : 'Ocurrió un error al recrear la factura';
+      const respuesta: any = await lastValueFrom(this.fecfacService.recrearFacturaElectronica(idfactura));
+      if (!respuesta?.factura || Number(respuesta.factura.idfactura) !== Number(idfactura)) {
+        throw new Error('El servidor no devolvió la factura reconstruida. Actualice el listado para verificar el resultado antes de reintentar.');
+      }
+      const actualizada = respuesta.factura;
+      for (const lista of [this._facturas, this.fec_facturas]) {
+        if (Array.isArray(lista)) {
+          const index = lista.findIndex((f: any) => Number(f.idfactura) === Number(idfactura));
+          if (index >= 0) lista[index] = { ...lista[index], ...actualizada };
+        }
+      }
+      if (Number(this.factura?.idfactura) === Number(idfactura)) await this.setFactura(actualizada);
+      this.validacionSriDetalle = respuesta.validacionSri?.detalle || [];
+      this.validacionSriResumen = respuesta.validacionSri?.resumen || [];
+      this.swal('success', 'Factura electrónica recreada correctamente.');
+    } catch (error) {
+      let mensaje = error instanceof Error ? error.message : 'No se pudo recrear la factura electrónica.';
+      if (error instanceof HttpErrorResponse) {
+        mensaje = error.status === 0
+          ? 'No se pudo conectar con el servidor. Verifique el estado de la factura antes de reintentar.'
+          : this.obtenerResumenErrorHttp(error, await this.normalizarErrorHttp(error.error));
+      }
       this.swal('error', mensaje);
     } finally {
       this.recreandoFactura = false;

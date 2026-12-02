@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "files": [
+    "tests/fecfactura-recrear.main.ts",
+    "src/polyfills.ts"
+  ],
+  "include": [
+    "src/app/componentes/facelectro/fecfactura/fecfactura.recrear.spec.ts",
+    "src/**/*.d.ts"
+  ]
+}

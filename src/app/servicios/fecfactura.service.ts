@@ -573,6 +573,10 @@ export class FecfacturaService {
     });
   }
 
+  recrearFacturaElectronica(idfactura: number): Observable<any> {
+    return this.http.post(`${baseUrl}/${encodeURIComponent(String(idfactura))}/recrear`, null);
+  }
+
   async generateXmlOfPago(idfactura: number): Promise<any> {
     try {
       return await firstValueFrom(
