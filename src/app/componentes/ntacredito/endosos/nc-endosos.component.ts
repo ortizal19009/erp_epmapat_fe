@@ -19,6 +19,7 @@ export class NcEndososComponent implements OnInit {
  form=this.fb.group({notaOrigenId:[null,Validators.required],documentoRespaldo:['',[Validators.required,Validators.maxLength(120)]],referencia:['',[Validators.required,Validators.maxLength(80)]],motivo:['',[Validators.required,Validators.minLength(10),Validators.maxLength(2000)]],destinos:this.fb.array([])});
  destinoBusqueda:AbstractControl|null=null; tipoBusqueda='cuenta'; textoBusqueda=''; cuentas:CuentaDestino[]=[]; buscandoCuenta=false; errorCuenta=''; paginaCuenta=0; paginasCuenta=0; busquedaRealizada=false;
  private consultaCuenta=0;
+ validandoCuenta=false;
  private clave=this.uuid(); private operacion=this.uuid();
  constructor(private fb:FormBuilder,private http:HttpClient,private route:ActivatedRoute,private abonados:AbonadosService){}
  get destinos(){return this.form.get('destinos') as FormArray;}
@@ -36,8 +37,9 @@ export class NcEndososComponent implements OnInit {
  nuevo(){this.cerrarBuscador();this.seleccionado={estado:'BORRADOR'};this.historial=[];this.saldo=null;this.clave=this.uuid();this.operacion=this.uuid();this.form.reset();this.destinos.clear();this.agregar();}
  agregar(){if(this.destinos.length<20)this.destinos.push(this.fb.group({cuenta:[null,Validators.required],cuentaDescripcion:[''],valor:[null,[Validators.required,Validators.min(0.01),Validators.pattern(/^\d+(\.\d{1,2})?$/)]]}));}
  abrirBuscador(destino:AbstractControl){this.cerrarBuscador();this.destinoBusqueda=destino;this.tipoBusqueda='cuenta';this.textoBusqueda='';}
- cerrarBuscador(){this.consultaCuenta++;this.destinoBusqueda=null;this.cuentas=[];this.errorCuenta='';this.buscandoCuenta=false;this.busquedaRealizada=false;this.paginasCuenta=0;}
+ cerrarBuscador(){this.consultaCuenta++;this.destinoBusqueda=null;this.cuentas=[];this.errorCuenta='';this.buscandoCuenta=false;this.validandoCuenta=false;this.busquedaRealizada=false;this.paginasCuenta=0;}
  async buscarCuentas(pagina=0){
+  if(this.validandoCuenta)return;
   const texto=this.textoBusqueda.trim();this.errorCuenta='';this.cuentas=[];this.busquedaRealizada=false;this.paginasCuenta=0;
   if(!texto){this.errorCuenta='Ingrese una cuenta, cédula o nombre para buscar.';return;}
   if(this.tipoBusqueda==='cuenta'&&(!/^\d+$/.test(texto)||!Number.isSafeInteger(Number(texto))||Number(texto)<1)){this.errorCuenta='Ingrese un número de cuenta válido.';return;}
@@ -50,10 +52,38 @@ export class NcEndososComponent implements OnInit {
   }catch(e){if(consulta===this.consultaCuenta)this.errorCuenta='No se pudieron consultar las cuentas. Intente nuevamente.';}
   finally{if(consulta===this.consultaCuenta)this.buscandoCuenta=false;}
  }
- seleccionarCuenta(cuenta:CuentaDestino){
-  if(!this.destinoBusqueda||!this.destinos.controls.includes(this.destinoBusqueda)||this.seleccionado?.estado!=='BORRADOR'||!this.puede('SOLICITAR'))return;
-  if(this.destinos.controls.some(d=>d!==this.destinoBusqueda&&Number(d.value.cuenta)===cuenta.idabonado)){this.errorCuenta='Esta cuenta ya está agregada como destino.';return;}
-  this.destinoBusqueda.patchValue({cuenta:cuenta.idabonado,cuentaDescripcion:String(cuenta.idcliente_clientes?.nombre||'')});this.destinoBusqueda.markAsDirty();this.cerrarBuscador();
+ async seleccionarCuenta(cuenta:CuentaDestino){
+  const destino = this.destinoBusqueda;
+  if(this.validandoCuenta||!destino||!this.destinos.controls.includes(destino)||this.seleccionado?.estado!=='BORRADOR'||!this.puede('SOLICITAR'))return;
+  if(this.destinos.controls.some(d=>d!==destino&&Number(d.value.cuenta)===cuenta.idabonado)){this.errorCuenta='Esta cuenta ya está agregada como destino.';return;}
+
+  const nota = Number(this.form.value.notaOrigenId);
+  if(!Number.isSafeInteger(nota)||nota<1){
+   this.errorCuenta='Ingrese primero la nota de origen para validar la cuenta destino.';
+   return;
+  }
+  const consulta = this.consultaCuenta;
+  this.errorCuenta='';
+  this.validandoCuenta=true;
+  try {
+   const validacion = await firstValueFrom(this.http.get<{permitido:boolean;mensaje:string|null}>(
+    `${this.api}/notas/${nota}/destinos/${cuenta.idabonado}/validacion`
+   ));
+   if(consulta!==this.consultaCuenta||nota!==Number(this.form.value.notaOrigenId))return;
+   if(!validacion.permitido){
+    this.errorCuenta=`Cuenta ${cuenta.idabonado}. ${validacion.mensaje}`;
+    return;
+   }
+   destino.patchValue({cuenta:cuenta.idabonado,cuentaDescripcion:String(cuenta.idcliente_clientes?.nombre||'')});
+   destino.markAsDirty();
+   this.cerrarBuscador();
+  } catch {
+   if(consulta===this.consultaCuenta&&nota===Number(this.form.value.notaOrigenId)){
+    this.errorCuenta='No se pudo validar la cuenta destino. Verifique la nota de origen e intente nuevamente.';
+   }
+  } finally {
+   if(consulta===this.consultaCuenta)this.validandoCuenta=false;
+  }
  }
  quitarDestino(i:number){if(this.destinoBusqueda===this.destinos.at(i))this.cerrarBuscador();this.destinos.removeAt(i);}
  async consultarSaldo(){const nota=this.form.value.notaOrigenId;this.saldo=null;if(!nota)return;try{const saldo=await firstValueFrom(this.http.get(this.api+'/notas/'+nota+'/disponibilidad'));if(this.form.value.notaOrigenId===nota)this.saldo=saldo;}catch(e){this.fallo(e);}}
